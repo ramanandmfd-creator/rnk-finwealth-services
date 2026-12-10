@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "RNK FINWEALTH",
+    "slug": "rnk-finwealth-customer",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "rnkfinwealth",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.rnkfinwealth.customer"
+    },
+    "android": {
+      "package": "com.rnkfinwealth.customer",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B3B32"
+      }
+    }
+  }
+}
