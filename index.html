@@ -471,8 +471,8 @@
         <div class="funds-header">
           <div class="funds-header-copy">
             <div class="funds-kicker">Popular Funds</div>
-            <h2 id="fund-performance-title">Best Mutual Funds with Performance</h2>
-            <p>लोकप्रिय म्यूचुअल फंड और उनका 3 साल का वार्षिक प्रदर्शन एक ही जगह देखें।</p>
+            <h2 id="fund-performance-title">Featured Mutual Funds with Live Performance</h2>
+            <p>विभिन्न श्रेणियों की चुनिंदा योजनाओं का उपलब्ध NAV इतिहास से निकाला गया 3 साल का वार्षिक प्रदर्शन देखें।</p>
           </div>
           <div class="funds-period">3 Year Performance</div>
         </div>
@@ -482,33 +482,12 @@
           <a class="button" href="https://www.rnkfinwealthservices.com/client-registration.html">Start a SIP <span aria-hidden="true">→</span></a>
         </div>
 
-        <div class="fund-cards">
-          <article class="fund-card">
-            <div class="fund-card-top"><div class="fund-logo gold" aria-hidden="true">SBI</div><div><h3 class="fund-name">SBI Gold Direct Plan–Growth</h3><p class="fund-category">Gold Fund • Direct Growth</p></div></div>
-            <div class="fund-performance"><strong class="fund-return">+35.65%</strong><span class="fund-duration">3Y</span></div>
-          </article>
-          <article class="fund-card">
-            <div class="fund-card-top"><div class="fund-logo red" aria-hidden="true">ITI</div><div><h3 class="fund-name">ITI Small Cap Fund Direct Growth</h3><p class="fund-category">Small Cap • Direct Growth</p></div></div>
-            <div class="fund-performance"><strong class="fund-return">+25.73%</strong><span class="fund-duration">3Y</span></div>
-          </article>
-          <article class="fund-card">
-            <div class="fund-card-top"><div class="fund-logo green" aria-hidden="true">B</div><div><h3 class="fund-name">Bandhan Small Cap Fund Direct Growth</h3><p class="fund-category">Small Cap • Direct Growth</p></div></div>
-            <div class="fund-performance"><strong class="fund-return">+25.30%</strong><span class="fund-duration">3Y</span></div>
-          </article>
-          <article class="fund-card">
-            <div class="fund-card-top"><div class="fund-logo red" aria-hidden="true">HSBC</div><div><h3 class="fund-name">HSBC Midcap Fund Direct Growth</h3><p class="fund-category">Mid Cap • Direct Growth</p></div></div>
-            <div class="fund-performance"><strong class="fund-return">+24.76%</strong><span class="fund-duration">3Y</span></div>
-          </article>
-          <article class="fund-card">
-            <div class="fund-card-top"><div class="fund-logo purple" aria-hidden="true">INV</div><div><h3 class="fund-name">Invesco India Small Cap Fund Direct Growth</h3><p class="fund-category">Small Cap • Direct Growth</p></div></div>
-            <div class="fund-performance"><strong class="fund-return">+23.66%</strong><span class="fund-duration">3Y</span></div>
-          </article>
-          <article class="fund-card">
-            <div class="fund-card-top"><div class="fund-logo" aria-hidden="true">MO</div><div><h3 class="fund-name">Motilal Oswal Large &amp; Midcap Fund Direct Growth</h3><p class="fund-category">Large &amp; Mid Cap • Direct Growth</p></div></div>
-            <div class="fund-performance"><strong class="fund-return">+22.50%</strong><span class="fund-duration">3Y</span></div>
-          </article>
+        <div class="fund-cards" id="homepageFundCards" aria-live="polite">
+          <article class="fund-card"><div class="fund-card-top"><div class="fund-logo">MF</div><div><h3 class="fund-name">Loading live fund data…</h3><p class="fund-category">Fetching current schemes from AMFI</p></div></div><div class="fund-performance"><strong class="fund-return">—</strong><span class="fund-duration">3Y</span></div></article>
+          <article class="fund-card" aria-hidden="true"><div class="fund-card-top"><div class="fund-logo">MF</div><div><h3 class="fund-name">Loading fund data…</h3><p class="fund-category">Please wait</p></div></div><div class="fund-performance"><strong class="fund-return">—</strong><span class="fund-duration">3Y</span></div></article>
+          <article class="fund-card" aria-hidden="true"><div class="fund-card-top"><div class="fund-logo">MF</div><div><h3 class="fund-name">Loading fund data…</h3><p class="fund-category">Please wait</p></div></div><div class="fund-performance"><strong class="fund-return">—</strong><span class="fund-duration">3Y</span></div></article>
         </div>
-        <p class="funds-update">Performance updated: 22 September 2026</p>
+        <p class="funds-update" id="homepageFundsUpdate">Returns are calculated from available NAV history. Latest NAV dates may vary by scheme.</p>
         <a class="all-funds-window" href="funds.html" target="_blank" rel="noopener" aria-label="Open all mutual funds in a new window">
           <div><small>Complete Fund Directory</small><strong>All Mutual Funds</strong><p>Search funds by name or AMC and view 1M, 6M and 1Y to 5Y performance in a separate window.</p></div>
           <span class="open-funds">View All Funds <span aria-hidden="true">↗</span></span>
@@ -665,6 +644,120 @@
   <a class="floating-wa" href="https://wa.me/919817714501?text=Hello%20RNK%20Finwealth%20Services" target="_blank" rel="noopener" aria-label="Chat with RNK Finwealth Services on WhatsApp">✆ <span>WhatsApp</span></a>
 
   <script>
+    const HOME_FUND_CATEGORIES = [
+      { label: 'Flexi Cap', match: /flexi\s*cap/i, hue: '145' },
+      { label: 'Large Cap', match: /large\s*cap/i, hue: '210' },
+      { label: 'Mid Cap', match: /mid\s*cap/i, hue: '8' },
+      { label: 'Small Cap', match: /small\s*cap/i, hue: '275' },
+      { label: 'Index', match: /index|nifty|sensex/i, hue: '190' },
+      { label: 'Debt', match: /debt|liquid|money\s*market|short\s*duration/i, hue: '38' }
+    ];
+    function homeNavDate(value) {
+      const parts = String(value || '').split('-');
+      if (parts.length !== 3) return null;
+      const date = parts[0].length === 4
+        ? new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])))
+        : new Date(Date.UTC(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0])));
+      return Number.isNaN(date.getTime()) ? null : date;
+    }
+    function homeReturn3y(records) {
+      const clean = records.map(item => ({ date: homeNavDate(item.date), nav: Number(item.nav) }))
+        .filter(item => item.date && Number.isFinite(item.nav) && item.nav > 0)
+        .sort((a, b) => a.date - b.date);
+      if (clean.length < 2) return null;
+      const latest = clean[clean.length - 1];
+      const target = new Date(latest.date);
+      target.setUTCFullYear(target.getUTCFullYear() - 3);
+      let base = null;
+      clean.forEach(item => { if (item.date <= target && (!base || item.date > base.date)) base = item; });
+      if (!base || (target - base.date) > 45 * 86400000) return null;
+      const years = (latest.date - base.date) / (365 * 86400000);
+      if (years < 2.8) return null;
+      return { value: (Math.pow(latest.nav / base.nav, 1 / years) - 1) * 100, navDate: latest.date };
+    }
+    function homeFundLogo(amc) {
+      const words = String(amc || 'MF').replace(/mutual fund/i, '').trim().split(/\s+/).filter(Boolean);
+      return words.slice(0, 2).map(word => word[0]).join('').toUpperCase() || 'MF';
+    }
+    async function fetchHomeFund(scheme) {
+      const response = await fetch('/api/mutual-funds?code=' + encodeURIComponent(scheme.code), { headers: { Accept: 'application/json' } });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || 'NAV history unavailable');
+      const result = homeReturn3y(Array.isArray(payload.data) ? payload.data : []);
+      return result ? { ...scheme, ...result } : null;
+    }
+    function renderHomeFunds(funds) {
+      const container = document.getElementById('homepageFundCards');
+      container.textContent = '';
+      funds.forEach((fund, index) => {
+        const card = document.createElement('article');
+        card.className = 'fund-card';
+        const top = document.createElement('div');
+        top.className = 'fund-card-top';
+        const logo = document.createElement('div');
+        logo.className = 'fund-logo' + (index === 0 ? ' gold' : index === 1 ? ' red' : index === 2 ? ' green' : index === 3 ? ' purple' : '');
+        logo.textContent = homeFundLogo(fund.amc);
+        logo.setAttribute('aria-hidden', 'true');
+        const copy = document.createElement('div');
+        const name = document.createElement('h3');
+        name.className = 'fund-name';
+        name.textContent = fund.name;
+        const category = document.createElement('p');
+        category.className = 'fund-category';
+        category.textContent = fund.category + ' • Direct Growth';
+        copy.append(name, category);
+        top.append(logo, copy);
+        const performance = document.createElement('div');
+        performance.className = 'fund-performance';
+        const value = document.createElement('strong');
+        value.className = 'fund-return';
+        value.textContent = (fund.value >= 0 ? '+' : '') + fund.value.toFixed(2) + '%';
+        const duration = document.createElement('span');
+        duration.className = 'fund-duration';
+        duration.textContent = '3Y CAGR';
+        performance.append(value, duration);
+        const ask = document.createElement('a');
+        ask.className = 'fund-category';
+        ask.href = 'https://wa.me/919817714501?text=' + encodeURIComponent('Hello RNK Finwealth Services, please share SIP and lump-sum investment details for ' + fund.name + '.');
+        ask.target = '_blank';
+        ask.rel = 'noopener';
+        ask.textContent = 'Ask about SIP / Lumpsum →';
+        ask.style.cssText = 'display:inline-block;margin-top:14px;color:#087e5d;font-weight:800;text-decoration:underline';
+        card.append(top, performance, ask);
+        container.appendChild(card);
+      });
+    }
+    async function loadHomepageFunds() {
+      const container = document.getElementById('homepageFundCards');
+      const update = document.getElementById('homepageFundsUpdate');
+      try {
+        const response = await fetch('/api/mutual-funds?directory=1', { headers: { Accept: 'application/json' } });
+        const directory = await response.json();
+        if (!response.ok || !Array.isArray(directory)) throw new Error(directory.error || 'Fund directory unavailable');
+        const directGrowth = directory.filter(scheme => /direct/i.test(scheme.name) && /growth/i.test(scheme.name));
+        const chosen = HOME_FUND_CATEGORIES.map(category => {
+          const scheme = directGrowth.find(item => category.match.test(item.name));
+          return scheme ? { ...scheme, category: category.label } : null;
+        }).filter(Boolean);
+        if (!chosen.length) throw new Error('No matching direct-growth schemes were found.');
+        const results = await Promise.allSettled(chosen.map(fetchHomeFund));
+        const funds = results.filter(item => item.status === 'fulfilled' && item.value).map(item => item.value)
+          .sort((a, b) => b.value - a.value);
+        if (!funds.length) throw new Error('Three-year NAV history is not available for the selected schemes yet.');
+        renderHomeFunds(funds);
+        update.textContent = 'Calculated from scheme NAV history • Latest NAV dates vary by scheme • ' + new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date());
+      } catch (error) {
+        container.textContent = '';
+        const message = document.createElement('p');
+        message.className = 'funds-update';
+        message.style.textAlign = 'left';
+        message.textContent = 'Live fund performance is temporarily unavailable. Please open the complete fund directory to view scheme data.';
+        container.appendChild(message);
+        update.textContent = 'Data source: AMFI / MFAPI. Please verify NAV and scheme details before investing.';
+      }
+    }
+    loadHomepageFunds();
+
     const money = value => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Math.max(0, value || 0));
     function calculateSip() {
       const monthly = Math.max(0, Number(document.getElementById('sip').value) || 0);
