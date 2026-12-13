@@ -140,9 +140,12 @@ module.exports = async function mutualFunds(req, res) {
     if (directory && !payload.length) {
       return res.status(502).json({ error: 'The current fund directory is temporarily unavailable.' });
     }
+    // Revalidate fund directory and NAV data hourly so the site reflects
+    // the latest NAV published by AMFI/MFAPI on each business day.
+    // Keep a short stale window for resilience during temporary provider outages.
     res.setHeader('Cache-Control', code || directory
-      ? 's-maxage=21600, stale-while-revalidate=86400'
-      : 's-maxage=43200, stale-while-revalidate=86400');
+      ? 's-maxage=3600, stale-while-revalidate=21600'
+      : 's-maxage=3600, stale-while-revalidate=21600');
     res.setHeader('X-Content-Type-Options', 'nosniff');
     return res.status(200).json(payload);
   } catch (error) {
