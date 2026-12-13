@@ -36,8 +36,10 @@ function parseAmfiDirectory(text) {
     const fields = line.split(';');
     const code = String(fields[0] || '').trim();
     const name = String(fields[3] || '').trim();
-    const nav = Number.parseFloat(fields[4]);
-    const navTime = parseAmfiDate(fields[5]);
+    // AMFI NAVAll.txt uses 8 columns: code, ISIN1, ISIN2, scheme name,
+    // plan, option, NAV, and date. Do not parse plan/option as NAV/date.
+    const nav = Number.parseFloat(fields[6]);
+    const navTime = parseAmfiDate(fields[7]);
     if (!/^\d+$/.test(code) || !name || !currentFundHouse || !(nav > 0) || navTime === null) return;
     latestNavTime = Math.max(latestNavTime, navTime);
     rows.push({ code, name, amc: currentFundHouse, navTime });
