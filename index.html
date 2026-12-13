@@ -122,6 +122,12 @@
     .fund-name { margin: 0; color: #243746; font-size: 1.02rem; line-height: 1.42; font-weight: 780; }
     .fund-category { margin: 7px 0 0; color: #788c9b; font-size: .76rem; line-height: 1.35; }
     .fund-performance { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 25px; }
+    .fund-card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .fund-action { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 8px 11px; border-radius: 9px; font-size: .76rem; font-weight: 850; text-decoration: none; }
+    .fund-action.details { color: #06466a; background: #edf5f8; border: 1px solid #d6e6ec; }
+    .fund-action.sip { color: #fff; background: #079b77; }
+    .fund-action.lumpsum { color: #163b51; background: #f4c64d; }
+    @media (max-width: 560px) { .fund-card-actions { gap: 6px; } .fund-action { flex: 1 1 auto; font-size: .7rem; padding: 8px 7px; } }
     .fund-return { color: #08a87e; font-size: 1.67rem; line-height: 1; font-weight: 900; letter-spacing: -.035em; }
     .fund-duration { color: #7b8992; font-size: .86rem; font-weight: 800; }
     .funds-update { margin: 18px 0 0; color: #78909d; font-size: .78rem; text-align: right; }
@@ -726,14 +732,26 @@
         duration.className = 'fund-duration';
         duration.textContent = '3Y CAGR';
         performance.append(value, duration);
-        const ask = document.createElement('a');
-        ask.className = 'fund-category';
-        ask.href = 'https://wa.me/919817714501?text=' + encodeURIComponent('Hello RNK Finwealth Services, please share SIP and lump-sum investment details for ' + fund.name + '.');
-        ask.target = '_blank';
-        ask.rel = 'noopener';
-        ask.textContent = 'Ask about SIP / Lumpsum →';
-        ask.style.cssText = 'display:inline-block;margin-top:14px;color:#087e5d;font-weight:800;text-decoration:underline';
-        card.append(top, performance, ask);
+        const actions = document.createElement('div');
+        actions.className = 'fund-card-actions';
+        const details = document.createElement('a');
+        details.className = 'fund-action details';
+        details.href = 'funds.html?q=' + encodeURIComponent(fund.name);
+        details.textContent = 'View Details';
+        const sip = document.createElement('a');
+        sip.className = 'fund-action sip';
+        sip.href = 'https://wa.me/919817714501?text=' + encodeURIComponent('Namaste RNK Finwealth Services, mujhe ' + fund.name + ' mein SIP shuru karne ki jankari chahiye. Kripya minimum SIP, risk aur scheme details batayein.');
+        sip.target = '_blank';
+        sip.rel = 'noopener';
+        sip.textContent = 'SIP Enquiry';
+        const lumpsum = document.createElement('a');
+        lumpsum.className = 'fund-action lumpsum';
+        lumpsum.href = 'https://wa.me/919817714501?text=' + encodeURIComponent('Namaste RNK Finwealth Services, mujhe ' + fund.name + ' mein lumpsum investment ki jankari chahiye. Kripya scheme details aur process batayein.');
+        lumpsum.target = '_blank';
+        lumpsum.rel = 'noopener';
+        lumpsum.textContent = 'Lumpsum Enquiry';
+        actions.append(details, sip, lumpsum);
+        card.append(top, performance, actions);
         container.appendChild(card);
       });
     }
