@@ -112,11 +112,13 @@ module.exports = async function mutualFunds(req, res) {
     // to MFAPI's scheme directory so the fund explorer can still load schemes.
     let payload;
     if (directory && !upstream.ok) {
+      console.error('[mutual-funds] AMFI directory request failed:', upstream.status);
       const fallback = await fetch(`${API_BASE}/mf`, {
         headers: { Accept: 'application/json', 'User-Agent': 'RNK-Finwealth-Fund-Explorer/1.0' },
         signal: controller.signal
       });
       if (!fallback.ok) {
+        console.error('[mutual-funds] MFAPI directory fallback failed:', fallback.status);
         return res.status(502).json({ error: `Fund directory providers are unavailable (AMFI ${upstream.status}, MFAPI ${fallback.status}).` });
       }
       const schemes = await fallback.json();
@@ -144,6 +146,7 @@ module.exports = async function mutualFunds(req, res) {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     return res.status(200).json(payload);
   } catch (error) {
+    console.error('[mutual-funds] API request failed:', error && error.name, error && error.message);
     const message = error && error.name === 'AbortError'
       ? 'Fund data request timed out. Please try again.'
       : 'Fund data is temporarily unavailable. Please try again.';
