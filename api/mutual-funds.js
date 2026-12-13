@@ -103,18 +103,38 @@ module.exports = async function mutualFunds(req, res) {
       upstreamUrl.searchParams.set('offset', String(offset));
     }
 
-    const upstream = await fetch(upstreamUrl, {
-      headers: { Accept: 'application/json', 'User-Agent': 'RNK-Finwealth-Fund-Explorer/1.0' },
+    let upstream = await fetch(upstreamUrl, {
+      headers: { Accept: directory ? 'text/plain, application/json' : 'application/json', 'User-Agent': 'RNK-Finwealth-Fund-Explorer/1.0' },
       signal: controller.signal
     });
 
-    if (!upstream.ok) {
-      return res.status(502).json({ error: 'Fund data service is temporarily unavailable.' });
+    // If AMFI blocks or temporarily fails the server-side request, fall back
+    // to MFAPI's scheme directory so the fund explorer can still load schemes.
+    let payload;
+    if (directory && !upstream.ok) {
+      const fallback = await fetch(`${API_BASE}/mf`, {
+        headers: { Accept: 'application/json', 'User-Agent': 'RNK-Finwealth-Fund-Explorer/1.0' },
+        signal: controller.signal
+      });
+      if (!fallback.ok) {
+        return res.status(502).json({ error: `Fund directory providers are unavailable (AMFI ${upstream.status}, MFAPI ${fallback.status}).` });
+      }
+      const schemes = await fallback.json();
+      payload = Array.isArray(schemes)
+        ? schemes.map((scheme) => ({
+            code: String(scheme.schemeCode || ''),
+            name: String(scheme.schemeName || ''),
+            amc: ''
+          })).filter((scheme) => /^\\d+$/.test(scheme.code) && scheme.name)
+        : [];
+    } else {
+      if (!upstream.ok) {
+        return res.status(502).json({ error: `Fund data provider returned HTTP ${upstream.status}.` });
+      }
+      payload = directory
+        ? parseAmfiDirectory(await upstream.text())
+        : await upstream.json();
     }
-
-    const payload = directory
-      ? parseAmfiDirectory(await upstream.text())
-      : await upstream.json();
     if (directory && !payload.length) {
       return res.status(502).json({ error: 'The current fund directory is temporarily unavailable.' });
     }
