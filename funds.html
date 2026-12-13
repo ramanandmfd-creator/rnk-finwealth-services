@@ -1344,6 +1344,8 @@
       else if (!document.getElementById('fundModal').hidden) closeModal();
     });
 
+    const initialFundQuery = new URLSearchParams(window.location.search).get('q');
+    if (initialFundQuery) document.getElementById('fundSearch').value = initialFundQuery;
     loadDirectory();
   </script>
 </body>
