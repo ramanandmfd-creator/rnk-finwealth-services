@@ -42,7 +42,10 @@ function parseAmfiDirectory(text) {
     const navTime = parseAmfiDate(fields[7]);
     if (!/^\d+$/.test(code) || !name || !currentFundHouse || !(nav > 0) || navTime === null) return;
     latestNavTime = Math.max(latestNavTime, navTime);
-    rows.push({ code, name, amc: currentFundHouse, navTime });
+    const plan = String(fields[4] || '').trim();
+    const option = String(fields[5] || '').trim();
+    const displayName = [name, plan, option].filter(Boolean).join(' ');
+    rows.push({ code, name: displayName, amc: currentFundHouse, navTime });
   });
 
   if (!latestNavTime) return [];
