@@ -680,7 +680,17 @@
       return words.slice(0, 2).map(word => word[0]).join('').toUpperCase() || 'MF';
     }
     async function fetchHomeFund(scheme) {
-      const response = await fetch('/api/mutual-funds?code=' + encodeURIComponent(scheme.code), { headers: { Accept: 'application/json' } });
+      const end = new Date();
+      const start = new Date(end);
+      start.setUTCFullYear(start.getUTCFullYear() - 3);
+      start.setUTCDate(start.getUTCDate() - 60);
+      const dateParam = date => date.toISOString().slice(0, 10);
+      const params = new URLSearchParams({
+        code: scheme.code,
+        start: dateParam(start),
+        end: dateParam(end)
+      });
+      const response = await fetch('/api/mutual-funds?' + params.toString(), { headers: { Accept: 'application/json' } });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || 'NAV history unavailable');
       const result = homeReturn3y(Array.isArray(payload.data) ? payload.data : []);
@@ -745,7 +755,8 @@
           .sort((a, b) => b.value - a.value);
         if (!funds.length) throw new Error('Three-year NAV history is not available for the selected schemes yet.');
         renderHomeFunds(funds);
-        update.textContent = 'Calculated from scheme NAV history • Latest NAV dates vary by scheme • ' + new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date());
+        const latestNavDate = funds.reduce((latest, fund) => fund.navDate > latest ? fund.navDate : latest, funds[0].navDate);
+        update.textContent = '3Y CAGR calculated from NAV history • Latest NAV date among displayed schemes: ' + new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(latestNavDate);
       } catch (error) {
         container.textContent = '';
         const message = document.createElement('p');
