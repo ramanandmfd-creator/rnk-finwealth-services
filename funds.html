@@ -431,6 +431,45 @@
       .amc-choice strong { font-size: 15px; line-height: 1.35; }
     }
   </style>
+
+<style id="rnk-funds-premium-refresh">
+  body { background:#f4f8fb; color:#102d45; }
+  .site-header { background:rgba(255,255,255,.97); box-shadow:0 8px 26px rgba(4,39,62,.08); }
+  .brand { letter-spacing:-.5px; }
+  .hero { position:relative; overflow:hidden; background:radial-gradient(circle at 90% 10%,rgba(238,181,42,.2),transparent 25%),linear-gradient(135deg,#032b49,#075c78 65%,#0a837d); }
+  .hero h1 { letter-spacing:-1.2px; }
+  .main { position:relative; }
+  .search-panel,.amc-panel,.fund-list,.source-note { border-color:#e0eaef; box-shadow:0 14px 36px rgba(4,43,68,.07); }
+  .search-panel { border-radius:22px; }
+  .search-box input,.toolbar select,.filter-trigger,.return-period select { border-radius:13px; }
+  .category-chip { transition:all .18s ease; }
+  .category-chip:hover { border-color:#0a9276; color:#087e78; transform:translateY(-1px); }
+  .fund-row { min-height:96px; transition:background .18s ease; }
+  .fund-row:hover { background:#f1faf7; }
+  .fund-name { letter-spacing:-.2px; }
+  .fund-return-value { font-variant-numeric:tabular-nums; }
+  .detail-sheet { border:1px solid #dce9ed; box-shadow:0 30px 90px rgba(0,19,31,.28); }
+  .sheet-top { background:radial-gradient(circle at 90% 0,rgba(238,181,42,.2),transparent 35%),linear-gradient(135deg,#032b49,#087b82); }
+  .scheme-disclosure { border-color:#d8e9e7; border-radius:17px; background:linear-gradient(160deg,#f8fcfb,#f1f8f8); }
+  .scheme-disclosure h3 { font-size:17px; letter-spacing:-.2px; }
+  .scheme-disclosure-row { padding:12px 0; }
+  .scheme-riskometer { padding:7px 12px; font-weight:900; box-shadow:0 4px 12px rgba(0,0,0,.08); }
+  .detail-disclaimer { border:1px solid #f0dfad; border-radius:13px; }
+  .primary-action,.secondary-action { border-radius:999px; }
+  .primary-action { box-shadow:0 9px 20px rgba(217,155,6,.2); }
+  @media(max-width:720px) {
+    .site-header { padding:13px 5%; }
+    .hero { padding-top:36px; }
+    .main { width:94%; }
+    .search-panel { padding:15px; }
+    .fund-row { min-height:92px; padding:14px 11px; }
+    .detail-sheet { border-radius:22px 22px 0 0; }
+    .sheet-body { padding:17px; }
+    .scheme-disclosure { padding:14px; }
+    .scheme-disclosure-row { gap:10px; }
+  }
+  @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; } }
+</style>
 </head>
 <body>
   <header class="site-header">
