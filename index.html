@@ -714,7 +714,7 @@
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || 'NAV history unavailable');
       const history = Array.isArray(payload.data) ? payload.data : [];
-      const performance = homeReturnForPeriod(history, '1');
+      const performance = homeReturnForPeriod(history, 'all');
       if (!performance) return null;
       return { ...scheme, history, ...performance };
     }
