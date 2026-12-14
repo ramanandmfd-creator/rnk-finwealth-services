@@ -470,6 +470,35 @@
   }
   @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; } }
 </style>
+
+<style id="rnk-fund-compare">
+  .compare-toolbar { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:14px 0; padding:12px 14px; border:1px solid #d8e8e7; border-radius:15px; background:#f1faf8; color:#123b50; font-weight:800; }
+  .compare-toolbar[hidden],.compare-panel[hidden] { display:none!important; }
+  .compare-toolbar span { margin-right:auto; }
+  .compare-toolbar button,.compare-panel-head button { border:0; border-radius:999px; padding:10px 15px; background:#087e78; color:#fff; font-weight:800; cursor:pointer; }
+  .compare-toolbar button:disabled { opacity:.45; cursor:not-allowed; }
+  .compare-toolbar #clearCompare,.compare-panel-head button { background:#e9f0f3; color:#16384d; }
+  .fund-row { grid-template-columns:48px minmax(0,1fr) 92px auto; }
+  .fund-compare-check { display:flex; align-items:center; color:#526b7c; font-size:12px; white-space:nowrap; }
+  .fund-compare-check label { display:flex; align-items:center; gap:4px; cursor:pointer; }
+  .fund-compare-check input { width:17px; height:17px; accent-color:#087e78; }
+  .compare-panel { margin:16px 0 22px; padding:16px; border:1px solid #dce8ed; border-radius:18px; background:#fff; box-shadow:0 14px 36px rgba(4,43,68,.08); }
+  .compare-panel-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .compare-panel-head h3 { margin:0; color:#082f4b; }
+  .compare-table-wrap { overflow-x:auto; margin-top:12px; }
+  .compare-table { width:100%; min-width:520px; border-collapse:collapse; font-size:13px; }
+  .compare-table th,.compare-table td { padding:11px 12px; border-bottom:1px solid #e5edf0; text-align:left; vertical-align:top; }
+  .compare-table th { color:#0a5064; background:#f2f9f8; }
+  .compare-table td:first-child { color:#607585; font-weight:800; }
+  .compare-note { margin:12px 0 0; color:#687d8d; font-size:12px; }
+  @media(max-width:720px) {
+    .fund-row { grid-template-columns:38px minmax(0,1fr) 70px; padding:13px 10px; gap:8px; }
+    .fund-compare-check { grid-column:2 / 4; justify-self:end; margin-top:-3px; }
+    .compare-toolbar { gap:7px; padding:10px; font-size:13px; }
+    .compare-toolbar button { padding:9px 11px; font-size:12px; }
+    .compare-panel { padding:12px; }
+  }
+</style>
 </head>
 <body>
   <header class="site-header">
@@ -554,6 +583,16 @@
           </select>
         </label>
       </div>
+      <div class="compare-toolbar" id="compareToolbar" hidden>
+        <span id="compareCount">0 funds selected</span>
+        <button type="button" id="compareNow" disabled>Compare selected</button>
+        <button type="button" id="clearCompare">Clear</button>
+      </div>
+      <section class="compare-panel" id="comparePanel" hidden aria-live="polite">
+        <div class="compare-panel-head"><h3>Fund Comparison</h3><button type="button" id="closeCompare">Close</button></div>
+        <div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>Feature</th></tr></thead><tbody></tbody></table></div>
+        <p class="compare-note">Returns are based on available NAV history for the selected period. Riskometer and benchmark appear only when verified scheme data is available. This comparison is for information, not a recommendation.</p>
+      </section>
       <div class="fund-list" id="fundList" aria-live="polite">
         <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
       </div>
@@ -640,6 +679,7 @@
     const state = {
       schemes: [],
       filtered: [],
+      compareCodes: new Set(),
       category: 'All',
       selectedAmcs: new Set(),
       draftAmcs: new Set(),
@@ -1007,13 +1047,93 @@
         returnLabel.textContent = RETURN_PERIODS[state.returnPeriod].label;
         returnBox.append(returnValue, returnLabel);
 
-        row.append(mark, copy, returnBox);
+        const compareWrap = document.createElement('span');
+        compareWrap.className = 'fund-compare-check';
+        const compareLabel = document.createElement('label');
+        compareLabel.title = 'Add to compare';
+        const compareInput = document.createElement('input');
+        compareInput.type = 'checkbox';
+        compareInput.checked = state.compareCodes.has(scheme.code);
+        compareInput.setAttribute('aria-label', 'Compare ' + scheme.name);
+        compareInput.addEventListener('click', (event) => event.stopPropagation());
+        compareInput.addEventListener('change', () => toggleCompare(scheme, compareInput.checked));
+        compareLabel.append(compareInput, document.createTextNode(' Compare'));
+        compareWrap.appendChild(compareLabel);
+        row.append(mark, copy, returnBox, compareWrap);
         row.addEventListener('click', () => openFund(scheme));
         fragment.appendChild(row);
       });
       list.appendChild(fragment);
       loadMore.hidden = state.visible >= state.filtered.length;
       hydrateVisibleReturns(visibleSchemes);
+    }
+
+    function toggleCompare(scheme, checked) {
+      if (checked && state.compareCodes.size >= 3) {
+        alert('You can compare up to 3 funds at a time.');
+        renderFunds();
+        return;
+      }
+      if (checked) state.compareCodes.add(scheme.code);
+      else state.compareCodes.delete(scheme.code);
+      renderCompareToolbar();
+    }
+
+    function renderCompareToolbar() {
+      const toolbar = document.getElementById('compareToolbar');
+      const count = state.compareCodes.size;
+      toolbar.hidden = count === 0;
+      document.getElementById('compareCount').textContent = count + ' of 3 funds selected';
+      document.getElementById('compareNow').disabled = count < 2;
+    }
+
+    function compareCell(row, value) {
+      const cell = document.createElement('td');
+      cell.textContent = value || 'Not available';
+      row.appendChild(cell);
+    }
+
+    async function showFundComparison() {
+      const selected = [...state.compareCodes].map(code => state.schemes.find(item => item.code === code)).filter(Boolean);
+      if (selected.length < 2) return;
+      const panel = document.getElementById('comparePanel');
+      const table = panel.querySelector('table');
+      const head = table.querySelector('thead');
+      const body = table.querySelector('tbody');
+      head.textContent = '';
+      body.textContent = '';
+      const header = document.createElement('tr');
+      const feature = document.createElement('th');
+      feature.textContent = 'Feature';
+      header.appendChild(feature);
+      selected.forEach(scheme => { const th=document.createElement('th'); th.textContent=scheme.name; header.appendChild(th); });
+      head.appendChild(header);
+      const rows = [
+        ['Category', scheme => categoryFor(scheme.name)],
+        ['Plan', scheme => planFor(scheme.name)],
+        [RETURN_PERIODS[state.returnPeriod].label + ' Return', scheme => {
+          const result=returnCache.get(scheme.code);
+          const value=result && result.status==='ready' ? result.values[state.returnPeriod] : null;
+          return Number.isFinite(value) ? (value>=0?'+':'')+value.toFixed(2)+'%' : 'Not available';
+        }]
+      ];
+      const disclosures = await Promise.all(selected.map(scheme => fetchSchemeDisclosure(scheme.code).catch(() => null)));
+      rows.push(['Riskometer', (scheme,index) => {
+        const d=disclosures[index]||{}, daily=d.amfi_daily||{}, ssd=d.ssd||{};
+        return daily.riskometer||ssd.riskometer_level||ssd.riskometer||'Not available';
+      }]);
+      rows.push(['Benchmark', (scheme,index) => {
+        const d=disclosures[index]||{}, daily=d.amfi_daily||{}, ssd=d.ssd||{};
+        return daily.benchmark||ssd.benchmark_tier1_std||ssd.benchmark_tier1_filed||'Not available';
+      }]);
+      rows.forEach(([label, getter]) => {
+        const tr=document.createElement('tr'), th=document.createElement('th');
+        th.textContent=label; tr.appendChild(th);
+        selected.forEach((scheme,index)=>compareCell(tr,getter(scheme,index)));
+        body.appendChild(tr);
+      });
+      panel.hidden=false;
+      panel.scrollIntoView({behavior:'smooth',block:'start'});
     }
 
     function showDirectoryError(message) {
@@ -1436,6 +1556,16 @@
     });
     document.querySelectorAll('[data-category]').forEach((button) => button.addEventListener('click', () => setCategory(button.dataset.category)));
     document.querySelectorAll('[data-close-modal]').forEach((button) => button.addEventListener('click', closeModal));
+    document.getElementById('compareNow').addEventListener('click', showFundComparison);
+    document.getElementById('clearCompare').addEventListener('click', () => {
+      state.compareCodes.clear();
+      document.getElementById('comparePanel').hidden = true;
+      renderFunds();
+      renderCompareToolbar();
+    });
+    document.getElementById('closeCompare').addEventListener('click', () => {
+      document.getElementById('comparePanel').hidden = true;
+    });
     document.getElementById('loadMore').addEventListener('click', () => {
       state.visible += 20;
       renderFunds();
