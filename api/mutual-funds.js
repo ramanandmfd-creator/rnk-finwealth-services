@@ -113,6 +113,7 @@ module.exports = async function mutualFunds(req, res) {
   }
 
   const directory = String(one(req.query.directory) || '') === '1';
+  const details = String(one(req.query.details) || '') === '1';
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), directory ? 10000 : 14000);
 
