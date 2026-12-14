@@ -110,6 +110,10 @@
     .sip-prompt strong { display: block; color: var(--navy-deep); font-size: 1.18rem; }
     .sip-prompt span { display: block; margin-top: 3px; color: var(--muted); font-size: .91rem; }
     .sip-prompt .button { min-width: 132px; background: var(--green); color: #fff; box-shadow: 0 10px 25px rgba(10,154,112,.18); }
+    .fund-period-switch { display: flex; flex-wrap: wrap; gap: 9px; margin: 0 0 18px; }
+    .fund-period-button { min-width: 62px; min-height: 40px; padding: 8px 16px; border: 1px solid #cbdde5; border-radius: 999px; background: #fff; color: #31536a; font-size: .84rem; font-weight: 850; cursor: pointer; }
+    .fund-period-button.is-active { border-color: var(--green); background: var(--green); color: #fff; box-shadow: 0 6px 16px rgba(10,154,112,.18); }
+    .fund-nav-line { margin: 10px 0 0; color: #728796; font-size: .76rem; font-weight: 700; }
     .fund-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
     .fund-card { position: relative; min-height: 225px; display: flex; flex-direction: column; padding: 22px; border: 1px solid #dce7ec; border-radius: 21px; background: #fff; box-shadow: 0 10px 30px rgba(3, 56, 83, .06); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
     .fund-card:hover { transform: translateY(-5px); border-color: #b9d9d0; box-shadow: 0 18px 40px rgba(3, 56, 83, .11); }
@@ -480,7 +484,7 @@
             <h2 id="fund-performance-title">Featured Mutual Funds with Live Performance</h2>
             <p>विभिन्न श्रेणियों की चुनिंदा योजनाओं का उपलब्ध NAV इतिहास से निकाला गया 3 साल का वार्षिक प्रदर्शन देखें।</p>
           </div>
-          <div class="funds-period">3 Year Performance</div>
+          <div class="funds-period">Live Fund Performance</div>
         </div>
 
         <div class="sip-prompt">
@@ -488,6 +492,12 @@
           <a class="button" href="https://www.rnkfinwealthservices.com/client-registration.html">Start a SIP <span aria-hidden="true">→</span></a>
         </div>
 
+        <div class="fund-period-switch" role="group" aria-label="Select fund return period">
+          <button type="button" class="fund-period-button is-active" data-period="1" aria-pressed="true">1Y</button>
+          <button type="button" class="fund-period-button" data-period="3" aria-pressed="false">3Y</button>
+          <button type="button" class="fund-period-button" data-period="5" aria-pressed="false">5Y</button>
+          <button type="button" class="fund-period-button" data-period="all" aria-pressed="false">All Time</button>
+        </div>
         <div class="fund-cards" id="homepageFundCards" aria-live="polite">
           <article class="fund-card"><div class="fund-card-top"><div class="fund-logo">MF</div><div><h3 class="fund-name">Loading live fund data…</h3><p class="fund-category">Fetching current schemes from AMFI</p></div></div><div class="fund-performance"><strong class="fund-return">—</strong><span class="fund-duration">3Y</span></div></article>
           <article class="fund-card" aria-hidden="true"><div class="fund-card-top"><div class="fund-logo">MF</div><div><h3 class="fund-name">Loading fund data…</h3><p class="fund-category">Please wait</p></div></div><div class="fund-performance"><strong class="fund-return">—</strong><span class="fund-duration">3Y</span></div></article>
@@ -666,46 +676,69 @@
         : new Date(Date.UTC(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0])));
       return Number.isNaN(date.getTime()) ? null : date;
     }
-    function homeReturn3y(records) {
+    function homeReturnForPeriod(records, period) {
       const clean = records.map(item => ({ date: homeNavDate(item.date), nav: Number(item.nav) }))
         .filter(item => item.date && Number.isFinite(item.nav) && item.nav > 0)
         .sort((a, b) => a.date - b.date);
       if (clean.length < 2) return null;
       const latest = clean[clean.length - 1];
-      const target = new Date(latest.date);
-      target.setUTCFullYear(target.getUTCFullYear() - 3);
-      let base = null;
-      clean.forEach(item => { if (item.date <= target && (!base || item.date > base.date)) base = item; });
-      if (!base || (target - base.date) > 45 * 86400000) return null;
+      let base = clean[0];
+      let label = 'Since Inception CAGR';
+      if (period !== 'all') {
+        const yearsRequested = Number(period);
+        const target = new Date(latest.date);
+        target.setUTCFullYear(target.getUTCFullYear() - yearsRequested);
+        base = null;
+        clean.forEach(item => { if (item.date <= target && (!base || item.date > base.date)) base = item; });
+        if (!base || (target - base.date) > 45 * 86400000) return null;
+        const actualYears = (latest.date - base.date) / (365 * 86400000);
+        if (actualYears < yearsRequested - 0.2) return null;
+        label = yearsRequested + 'Y CAGR';
+      }
       const years = (latest.date - base.date) / (365 * 86400000);
-      if (years < 2.8) return null;
-      return { value: (Math.pow(latest.nav / base.nav, 1 / years) - 1) * 100, navDate: latest.date };
+      if (!(years > 0)) return null;
+      return {
+        value: (Math.pow(latest.nav / base.nav, 1 / years) - 1) * 100,
+        nav: latest.nav,
+        navDate: latest.date,
+        periodLabel: label
+      };
     }
     function homeFundLogo(amc) {
       const words = String(amc || 'MF').replace(/mutual fund/i, '').trim().split(/\s+/).filter(Boolean);
       return words.slice(0, 2).map(word => word[0]).join('').toUpperCase() || 'MF';
     }
     async function fetchHomeFund(scheme) {
-      const end = new Date();
-      const start = new Date(end);
-      start.setUTCFullYear(start.getUTCFullYear() - 3);
-      start.setUTCDate(start.getUTCDate() - 60);
-      const dateParam = date => date.toISOString().slice(0, 10);
-      const params = new URLSearchParams({
-        code: scheme.code,
-        start: dateParam(start),
-        end: dateParam(end)
-      });
+      const params = new URLSearchParams({ code: scheme.code });
       const response = await fetch('/api/mutual-funds?' + params.toString(), { headers: { Accept: 'application/json' } });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || 'NAV history unavailable');
-      const result = homeReturn3y(Array.isArray(payload.data) ? payload.data : []);
-      return result ? { ...scheme, ...result } : null;
+      const history = Array.isArray(payload.data) ? payload.data : [];
+      const performance = homeReturnForPeriod(history, '1');
+      if (!performance) return null;
+      return { ...scheme, history, ...performance };
     }
+    let homepageFundPeriod = '1';
+    let homepageFundsData = [];
     function renderHomeFunds(funds) {
       const container = document.getElementById('homepageFundCards');
       container.textContent = '';
-      funds.forEach((fund, index) => {
+      const periodLabels = { '1': '1Y CAGR', '3': '3Y CAGR', '5': '5Y CAGR', all: 'Since Inception' };
+      const availableFunds = funds.map(fund => {
+        const performance = homeReturnForPeriod(fund.history, homepageFundPeriod);
+        return performance ? { ...fund, ...performance } : null;
+      }).filter(Boolean).sort((a, b) => b.value - a.value);
+      if (!availableFunds.length) {
+        const message = document.createElement('p');
+        message.className = 'funds-update';
+        message.style.textAlign = 'left';
+        message.textContent = homepageFundPeriod === '1'
+          ? 'One-year NAV history is not currently available for these selected schemes.'
+          : 'The selected return period is not available for these schemes yet. Please choose another period.';
+        container.appendChild(message);
+        return;
+      }
+      availableFunds.forEach((fund, index) => {
         const card = document.createElement('article');
         card.className = 'fund-card';
         const top = document.createElement('div');
@@ -730,8 +763,12 @@
         value.textContent = (fund.value >= 0 ? '+' : '') + fund.value.toFixed(2) + '%';
         const duration = document.createElement('span');
         duration.className = 'fund-duration';
-        duration.textContent = '3Y CAGR';
+        duration.textContent = periodLabels[homepageFundPeriod];
         performance.append(value, duration);
+        const navLine = document.createElement('p');
+        navLine.className = 'fund-nav-line';
+        navLine.textContent = 'Latest NAV: ₹' + fund.nav.toFixed(4) + ' • ' +
+          new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(fund.navDate);
         const actions = document.createElement('div');
         actions.className = 'fund-card-actions';
         const details = document.createElement('a');
@@ -751,10 +788,25 @@
         lumpsum.rel = 'noopener';
         lumpsum.textContent = 'Lumpsum Enquiry';
         actions.append(details, sip, lumpsum);
-        card.append(top, performance, actions);
+        card.append(top, performance, navLine, actions);
         container.appendChild(card);
       });
     }
+    document.querySelectorAll('.fund-period-button').forEach(button => {
+      button.addEventListener('click', () => {
+        homepageFundPeriod = button.dataset.period;
+        document.querySelectorAll('.fund-period-button').forEach(item => {
+          const active = item === button;
+          item.classList.toggle('is-active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+        renderHomeFunds(homepageFundsData);
+        const update = document.getElementById('homepageFundsUpdate');
+        update.textContent = 'Returns are calculated from NAV history • Sorted by ' +
+          (homepageFundPeriod === 'all' ? 'since-inception CAGR' : homepageFundPeriod + '-year CAGR') +
+          ' • Latest NAV dates may vary by scheme.';
+      });
+    });
     async function loadHomepageFunds() {
       const container = document.getElementById('homepageFundCards');
       const update = document.getElementById('homepageFundsUpdate');
@@ -769,12 +821,12 @@
         }).filter(Boolean);
         if (!chosen.length) throw new Error('No matching direct-growth schemes were found.');
         const results = await Promise.allSettled(chosen.map(fetchHomeFund));
-        const funds = results.filter(item => item.status === 'fulfilled' && item.value).map(item => item.value)
-          .sort((a, b) => b.value - a.value);
-        if (!funds.length) throw new Error('Three-year NAV history is not available for the selected schemes yet.');
-        renderHomeFunds(funds);
-        const latestNavDate = funds.reduce((latest, fund) => fund.navDate > latest ? fund.navDate : latest, funds[0].navDate);
-        update.textContent = '3Y CAGR calculated from NAV history • Latest NAV date among displayed schemes: ' + new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(latestNavDate);
+        homepageFundsData = results.filter(item => item.status === 'fulfilled' && item.value).map(item => item.value);
+        if (!homepageFundsData.length) throw new Error('NAV history is not available for the selected schemes yet.');
+        renderHomeFunds(homepageFundsData);
+        const latestNavDate = homepageFundsData.reduce((latest, fund) => fund.navDate > latest ? fund.navDate : latest, homepageFundsData[0].navDate);
+        update.textContent = 'Returns are calculated from NAV history • Latest NAV date among displayed schemes: ' +
+          new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(latestNavDate);
       } catch (error) {
         container.textContent = '';
         const message = document.createElement('p');
