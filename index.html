@@ -826,8 +826,8 @@
         renderHomeFunds(homepageFundsData);
         const latestNavDate = homepageFundsData.reduce((latest, fund) => fund.navDate > latest ? fund.navDate : latest, homepageFundsData[0].navDate);
         update.textContent = 'Returns use each scheme’s latest valid NAV • Latest NAV date among displayed schemes: ' +
-          new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(latestNavDate);
-          + ' • Cache revalidates every 15 minutes; NAVs are published on business days.'
+          new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(latestNavDate)
+          + ' • Cache revalidates every 15 minutes; NAVs are published on business days.';
       } catch (error) {
         container.textContent = '';
         const message = document.createElement('p');
