@@ -24,19 +24,19 @@ function parseNavDate(value) {
   let year;
   let month;
   let day;
-  let match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(raw);
+  let match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
   if (match) {
     year = Number(match[1]);
     month = Number(match[2]);
     day = Number(match[3]);
   } else {
-    match = /^(\\d{1,2})-(\\d{2})-(\\d{4})$/.exec(raw);
+    match = /^(\d{1,2})-(\d{2})-(\d{4})$/.exec(raw);
     if (match) {
       day = Number(match[1]);
       month = Number(match[2]);
       year = Number(match[3]);
     } else {
-      match = /^(\\d{1,2})-([A-Za-z]{3})-(\\d{4})$/.exec(raw);
+      match = /^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/.exec(raw);
       if (!match) return null;
       const months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
       month = months.indexOf(match[2].toLowerCase()) + 1;
@@ -178,7 +178,7 @@ module.exports = async function mutualFunds(req, res) {
             code: String(scheme.schemeCode || ''),
             name: String(scheme.schemeName || ''),
             amc: ''
-          })).filter((scheme) => /^\\d+$/.test(scheme.code) && scheme.name)
+          })).filter((scheme) => /^\d+$/.test(scheme.code) && scheme.name)
         : [];
     } else {
       if (!upstream.ok) {
