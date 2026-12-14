@@ -114,6 +114,8 @@
     .fund-period-button { min-width: 62px; min-height: 40px; padding: 8px 16px; border: 1px solid #cbdde5; border-radius: 999px; background: #fff; color: #31536a; font-size: .84rem; font-weight: 850; cursor: pointer; }
     .fund-period-button.is-active { border-color: var(--green); background: var(--green); color: #fff; box-shadow: 0 6px 16px rgba(10,154,112,.18); }
     .fund-nav-line { margin: 10px 0 0; color: #728796; font-size: .76rem; font-weight: 700; }
+    .fund-risk-line, .fund-benchmark-line { margin: 7px 0 0; color: #526b79; font-size: .76rem; line-height: 1.45; }
+    .fund-risk-line strong, .fund-benchmark-line strong { color: #24485b; }
     .fund-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
     .fund-card { position: relative; min-height: 225px; display: flex; flex-direction: column; padding: 22px; border: 1px solid #dce7ec; border-radius: 21px; background: #fff; box-shadow: 0 10px 30px rgba(3, 56, 83, .06); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
     .fund-card:hover { transform: translateY(-5px); border-color: #b9d9d0; box-shadow: 0 18px 40px rgba(3, 56, 83, .11); }
@@ -708,6 +710,26 @@
       const words = String(amc || 'MF').replace(/mutual fund/i, '').trim().split(/\s+/).filter(Boolean);
       return words.slice(0, 2).map(word => word[0]).join('').toUpperCase() || 'MF';
     }
+    async function fetchHomeFundDetails(code) {
+      try {
+        const response = await fetch('/api/mutual-funds?code=' + encodeURIComponent(code) + '&details=1', { headers: { Accept: 'application/json' } });
+        if (!response.ok) return null;
+        const payload = await response.json();
+        return payload && payload.data ? payload.data : null;
+      } catch (error) {
+        return null;
+      }
+    }
+    function homeRiskAndBenchmark(details) {
+      const daily = details && details.amfi_daily || {};
+      const ssd = details && details.ssd || {};
+      return {
+        risk: daily.riskometer || ssd.riskometer_level || ssd.riskometer || '',
+        benchmark: daily.benchmark || ssd.benchmark_tier1_std || ssd.benchmark_tier1_filed || '',
+        benchmarkRisk: daily.riskometer_benchmark || daily.benchmark_riskometer || '',
+        asOf: daily.aum_date || ssd.doc_date || ''
+      };
+    }
     async function fetchHomeFund(scheme) {
       const params = new URLSearchParams({ code: scheme.code });
       const response = await fetch('/api/mutual-funds?' + params.toString(), { headers: { Accept: 'application/json' } });
@@ -716,7 +738,8 @@
       const history = Array.isArray(payload.data) ? payload.data : [];
       const performance = homeReturnForPeriod(history, 'all');
       if (!performance) return null;
-      return { ...scheme, history, ...performance };
+      const details = await fetchHomeFundDetails(scheme.code);
+      return { ...scheme, history, details, ...homeRiskAndBenchmark(details), ...performance };
     }
     let homepageFundPeriod = '1';
     let homepageFundsData = [];
@@ -769,6 +792,16 @@
         navLine.className = 'fund-nav-line';
         navLine.textContent = 'Latest NAV: ₹' + fund.nav.toFixed(4) + ' • ' +
           new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(fund.navDate);
+        const riskLine = document.createElement('p');
+        riskLine.className = 'fund-risk-line';
+        riskLine.textContent = fund.risk
+          ? 'Riskometer: ' + fund.risk + (fund.asOf ? ' • ' + fund.asOf : '')
+          : 'Riskometer: Data unavailable';
+        const benchmarkLine = document.createElement('p');
+        benchmarkLine.className = 'fund-benchmark-line';
+        benchmarkLine.textContent = fund.benchmark
+          ? 'Benchmark: ' + fund.benchmark + (fund.benchmarkRisk ? ' • Benchmark risk: ' + fund.benchmarkRisk : '')
+          : 'Benchmark: Data unavailable';
         const actions = document.createElement('div');
         actions.className = 'fund-card-actions';
         const details = document.createElement('a');
@@ -788,7 +821,7 @@
         lumpsum.rel = 'noopener';
         lumpsum.textContent = 'Lumpsum Enquiry';
         actions.append(details, sip, lumpsum);
-        card.append(top, performance, navLine, actions);
+        card.append(top, performance, navLine, riskLine, benchmarkLine, actions);
         container.appendChild(card);
       });
     }
