@@ -188,6 +188,14 @@
     .metric strong { display: block; margin-top: 4px; color: var(--green); font-size: 23px; }
     .metric strong.negative { color: var(--danger); }
     .metric.nav strong { color: var(--navy); }
+    .scheme-disclosure { margin: 16px 0; padding: 15px; border: 1px solid #dbe7ec; border-radius: 14px; background: #f8fbfc; }
+    .scheme-disclosure h3 { margin: 0 0 12px; color: var(--navy); font-size: 15px; }
+    .scheme-disclosure-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 9px 0; border-top: 1px solid #e3ecef; font-size: 13px; }
+    .scheme-disclosure-row:first-of-type { border-top: 0; }
+    .scheme-disclosure-label { color: var(--muted); flex: 0 0 42%; }
+    .scheme-disclosure-value { color: var(--navy); font-weight: 800; text-align: right; overflow-wrap: anywhere; }
+    .scheme-riskometer { display: inline-block; padding: 5px 9px; border-radius: 999px; background: #fff1dc; color: #884b00; }
+    .scheme-source-note { margin: 10px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
     .detail-disclaimer { margin: 16px 0; padding: 13px; border-radius: 11px; background: #fff8e5; color: #74580a; font-size: 13px; }
     .detail-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .primary-action, .secondary-action { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 17px; border-radius: 10px; font-weight: 900; }
@@ -562,7 +570,14 @@
             <div class="metric"><span>4Y CAGR</span><strong id="return4y">—</strong></div>
             <div class="metric"><span>5Y CAGR</span><strong id="return5y">—</strong></div>
           </div>
-          
+          <section class="scheme-disclosure" aria-label="Riskometer and benchmark information">
+            <h3>Risk & Benchmark</h3>
+            <div class="scheme-disclosure-row"><span class="scheme-disclosure-label">Scheme Riskometer</span><strong class="scheme-disclosure-value" id="schemeRiskometer">Loading…</strong></div>
+            <div class="scheme-disclosure-row"><span class="scheme-disclosure-label">Benchmark Index</span><strong class="scheme-disclosure-value" id="schemeBenchmark">Loading…</strong></div>
+            <div class="scheme-disclosure-row"><span class="scheme-disclosure-label">Benchmark Riskometer</span><strong class="scheme-disclosure-value" id="benchmarkRiskometer">Loading…</strong></div>
+            <div class="scheme-disclosure-row"><span class="scheme-disclosure-label">Benchmark return comparison</span><strong class="scheme-disclosure-value" id="benchmarkReturnComparison">Not available from verified feed</strong></div>
+            <p class="scheme-source-note" id="schemeDisclosureSource">Risk labels and benchmark details are shown only when source data is available. No risk level is inferred from fund category.</p>
+          </section>
           <div class="detail-actions">
             <a class="primary-action" id="schemeWhatsApp" href="#" target="_blank" rel="noopener">Ask RNK about this fund</a>
             <button class="secondary-action" type="button" data-close-modal>Close</button>
@@ -1152,7 +1167,10 @@
       returnCache.set(scheme.code, { status: 'loading' });
       updateReturnCells(scheme.code);
       try {
-        const payload = await fetchDetails(scheme.code);
+        const [payload, disclosure] = await Promise.all([
+          fetchDetails(scheme.code),
+          fetchSchemeDisclosure(scheme.code).catch(() => null)
+        ]);
         const records = recordsFromPayload(payload);
         if (!records.length) throw new Error('NAV history unavailable');
         const values = {};
@@ -1237,6 +1255,32 @@
       return payload;
     }
 
+    async function fetchSchemeDisclosure(code) {
+      const response = await fetch('/api/mutual-funds?code=' + encodeURIComponent(code) + '&details=1', { headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error('Scheme disclosure data is not available right now.');
+      const payload = await response.json();
+      return payload && payload.data ? payload.data : null;
+    }
+
+    function renderSchemeDisclosure(details) {
+      const daily = details && details.amfi_daily || {};
+      const ssd = details && details.ssd || {};
+      const risk = daily.riskometer || ssd.riskometer_level || ssd.riskometer || '';
+      const benchmark = daily.benchmark || ssd.benchmark_tier1_std || ssd.benchmark_tier1_filed || '';
+      const benchmarkRisk = daily.riskometer_benchmark || daily.benchmark_riskometer || '';
+      const riskNode = document.getElementById('schemeRiskometer');
+      riskNode.textContent = risk || 'Not available';
+      riskNode.className = 'scheme-disclosure-value' + (risk ? ' scheme-riskometer' : '');
+      document.getElementById('schemeBenchmark').textContent = benchmark || 'Not available';
+      document.getElementById('benchmarkRiskometer').textContent = benchmarkRisk || 'Not available';
+      document.getElementById('benchmarkReturnComparison').textContent = 'Not available from verified feed';
+      const sourceDate = daily.aum_date || (ssd.doc_date ? String(ssd.doc_date).slice(0, 10) : '');
+      document.getElementById('schemeDisclosureSource').textContent =
+        'Source: AMFI daily fund-performance data and Scheme Summary Document via MFPro data feed' +
+        (sourceDate ? ' • Source date: ' + sourceDate : '') +
+        '. Data may be unavailable for some schemes; risk level is never estimated from category.';
+    }
+
     async function openFund(scheme) {
       const modal = document.getElementById('fundModal');
       state.focusedBeforeModal = document.activeElement;
@@ -1271,6 +1315,7 @@
         showReturn('return3y', periodReturn(records, '3y'));
         showReturn('return4y', periodReturn(records, '4y'));
         showReturn('return5y', periodReturn(records, '5y'));
+        renderSchemeDisclosure(disclosure);
         document.getElementById('schemeWhatsApp').href = `https://wa.me/919817714501?text=${encodeURIComponent(`Hello RNK Finwealth Services, I want details about ${name}.`)}`;
         document.getElementById('detailLoading').hidden = true;
         document.getElementById('detailContent').hidden = false;
