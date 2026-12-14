@@ -131,7 +131,9 @@ module.exports = async function mutualFunds(req, res) {
         return res.status(400).json({ error: 'Invalid scheme code.' });
       }
 
-      upstreamUrl = new URL(`${API_BASE}/mf/${code}${latest ? '/latest' : ''}`);
+      upstreamUrl = details
+        ? new URL(`https://api.tigzig.com/mf/v1/schemes/${code}/details?view=compact`)
+        : new URL(`${API_BASE}/mf/${code}${latest ? '/latest' : ''}`);
       if (!latest && start) {
         if (!validDate(start)) return res.status(400).json({ error: 'Invalid start date.' });
         upstreamUrl.searchParams.set('startDate', start);
@@ -187,15 +189,17 @@ module.exports = async function mutualFunds(req, res) {
       payload = directory
         ? parseAmfiDirectory(await upstream.text())
         : await upstream.json();
-      if (code) payload = cleanNavHistory(payload);
+      if (code && !details) payload = cleanNavHistory(payload);
     }
     if (directory && !payload.length) {
       return res.status(502).json({ error: 'The current fund directory is temporarily unavailable.' });
     }
     // NAV providers publish once per business day. Revalidate the CDN cache
     // every 15 minutes, with a one-hour stale window during provider outages.
-    res.setHeader('Cache-Control', 'public, s-maxage=900, stale-while-revalidate=3600');
-    res.setHeader('X-RNK-Data-Provider', directory ? 'AMFI' : 'MFAPI');
+    res.setHeader('Cache-Control', details
+      ? 'public, s-maxage=21600, stale-while-revalidate=86400'
+      : 'public, s-maxage=900, stale-while-revalidate=3600');
+    res.setHeader('X-RNK-Data-Provider', details ? 'AMFI via MFPro data feed' : directory ? 'AMFI' : 'MFAPI');
     if (code && payload && Array.isArray(payload.data) && payload.data.length) {
       res.setHeader('X-RNK-Latest-NAV-Date', String(payload.data[payload.data.length - 1].date));
     }
