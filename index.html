@@ -802,9 +802,9 @@
         });
         renderHomeFunds(homepageFundsData);
         const update = document.getElementById('homepageFundsUpdate');
-        update.textContent = 'Returns are calculated from NAV history • Sorted by ' +
+        update.textContent = 'Returns use each scheme’s latest valid NAV • Sorted by ' +
           (homepageFundPeriod === 'all' ? 'since-inception CAGR' : homepageFundPeriod + '-year CAGR') +
-          ' • Latest NAV dates may vary by scheme.';
+          ' • NAV data cache revalidates every 15 minutes; NAVs are published on business days.';
       });
     });
     async function loadHomepageFunds() {
@@ -825,8 +825,9 @@
         if (!homepageFundsData.length) throw new Error('NAV history is not available for the selected schemes yet.');
         renderHomeFunds(homepageFundsData);
         const latestNavDate = homepageFundsData.reduce((latest, fund) => fund.navDate > latest ? fund.navDate : latest, homepageFundsData[0].navDate);
-        update.textContent = 'Returns are calculated from NAV history • Latest NAV date among displayed schemes: ' +
+        update.textContent = 'Returns use each scheme’s latest valid NAV • Latest NAV date among displayed schemes: ' +
           new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(latestNavDate);
+          + ' • Cache revalidates every 15 minutes; NAVs are published on business days.'
       } catch (error) {
         container.textContent = '';
         const message = document.createElement('p');
