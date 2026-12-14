@@ -19,6 +19,57 @@ function parseAmfiDate(value) {
   return Date.UTC(Number(match[3]), month, Number(match[1]));
 }
 
+function parseNavDate(value) {
+  const raw = String(value || '').trim();
+  let year;
+  let month;
+  let day;
+  let match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(raw);
+  if (match) {
+    year = Number(match[1]);
+    month = Number(match[2]);
+    day = Number(match[3]);
+  } else {
+    match = /^(\\d{1,2})-(\\d{2})-(\\d{4})$/.exec(raw);
+    if (match) {
+      day = Number(match[1]);
+      month = Number(match[2]);
+      year = Number(match[3]);
+    } else {
+      match = /^(\\d{1,2})-([A-Za-z]{3})-(\\d{4})$/.exec(raw);
+      if (!match) return null;
+      const months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+      month = months.indexOf(match[2].toLowerCase()) + 1;
+      day = Number(match[1]);
+      year = Number(match[3]);
+    }
+  }
+  const timestamp = Date.UTC(year, month - 1, day);
+  const date = new Date(timestamp);
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
+  return timestamp;
+}
+
+function cleanNavHistory(payload) {
+  if (!payload || typeof payload !== 'object' || !Array.isArray(payload.data)) return payload;
+  const today = Date.UTC(
+    new Date().getUTCFullYear(),
+    new Date().getUTCMonth(),
+    new Date().getUTCDate()
+  );
+  const byDate = new Map();
+  payload.data.forEach((item) => {
+    const timestamp = parseNavDate(item && item.date);
+    const nav = Number(item && item.nav);
+    if (timestamp === null || timestamp > today || !Number.isFinite(nav) || nav <= 0) return;
+    byDate.set(timestamp, { ...item, date: String(item.date), nav: String(nav) });
+  });
+  const data = [...byDate.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map((entry) => entry[1]);
+  return { ...payload, data };
+}
+
 function parseAmfiDirectory(text) {
   const rows = [];
   let currentFundHouse = '';
@@ -136,16 +187,18 @@ module.exports = async function mutualFunds(req, res) {
       payload = directory
         ? parseAmfiDirectory(await upstream.text())
         : await upstream.json();
+      if (code) payload = cleanNavHistory(payload);
     }
     if (directory && !payload.length) {
       return res.status(502).json({ error: 'The current fund directory is temporarily unavailable.' });
     }
-    // Revalidate fund directory and NAV data hourly so the site reflects
-    // the latest NAV published by AMFI/MFAPI on each business day.
-    // Keep a short stale window for resilience during temporary provider outages.
-    res.setHeader('Cache-Control', code || directory
-      ? 's-maxage=3600, stale-while-revalidate=21600'
-      : 's-maxage=3600, stale-while-revalidate=21600');
+    // NAV providers publish once per business day. Revalidate the CDN cache
+    // every 15 minutes, with a one-hour stale window during provider outages.
+    res.setHeader('Cache-Control', 'public, s-maxage=900, stale-while-revalidate=3600');
+    res.setHeader('X-RNK-Data-Provider', directory ? 'AMFI' : 'MFAPI');
+    if (code && payload && Array.isArray(payload.data) && payload.data.length) {
+      res.setHeader('X-RNK-Latest-NAV-Date', String(payload.data[payload.data.length - 1].date));
+    }
     res.setHeader('X-Content-Type-Options', 'nosniff');
     return res.status(200).json(payload);
   } catch (error) {
