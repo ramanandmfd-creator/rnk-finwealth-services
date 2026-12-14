@@ -194,7 +194,13 @@
     .scheme-disclosure-row:first-of-type { border-top: 0; }
     .scheme-disclosure-label { color: var(--muted); flex: 0 0 42%; }
     .scheme-disclosure-value { color: var(--navy); font-weight: 800; text-align: right; overflow-wrap: anywhere; }
-    .scheme-riskometer { display: inline-block; padding: 5px 9px; border-radius: 999px; background: #fff1dc; color: #884b00; }
+    .scheme-riskometer { display: inline-block; padding: 5px 9px; border-radius: 999px; }
+    .scheme-riskometer.risk-low { background: #16834a; color: #fff; }
+    .scheme-riskometer.risk-low-to-moderate { background: #7fff00; color: #173b16; }
+    .scheme-riskometer.risk-moderate { background: #ffff33; color: #433b00; }
+    .scheme-riskometer.risk-moderately-high { background: #c68e17; color: #fff; }
+    .scheme-riskometer.risk-high { background: #ff8c00; color: #351b00; }
+    .scheme-riskometer.risk-very-high { background: #f70d1a; color: #fff; }
     .scheme-source-note { margin: 10px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
     .detail-disclaimer { margin: 16px 0; padding: 13px; border-radius: 11px; background: #fff8e5; color: #74580a; font-size: 13px; }
     .detail-actions { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -1270,7 +1276,16 @@
       const benchmarkRisk = daily.riskometer_benchmark || daily.benchmark_riskometer || '';
       const riskNode = document.getElementById('schemeRiskometer');
       riskNode.textContent = risk || 'Not available';
-      riskNode.className = 'scheme-disclosure-value' + (risk ? ' scheme-riskometer' : '');
+      const riskKey = String(risk).toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+      const riskClass = ({
+        low: 'risk-low',
+        'low-to-moderate': 'risk-low-to-moderate',
+        moderate: 'risk-moderate',
+        'moderately-high': 'risk-moderately-high',
+        high: 'risk-high',
+        'very-high': 'risk-very-high'
+      })[riskKey] || '';
+      riskNode.className = 'scheme-disclosure-value' + (risk ? ' scheme-riskometer ' + riskClass : '');
       document.getElementById('schemeBenchmark').textContent = benchmark || 'Not available';
       document.getElementById('benchmarkRiskometer').textContent = benchmarkRisk || 'Not available';
       document.getElementById('benchmarkReturnComparison').textContent = 'Not available from verified feed';
@@ -1278,7 +1293,7 @@
       document.getElementById('schemeDisclosureSource').textContent =
         'Source: AMFI daily fund-performance data and Scheme Summary Document via MFPro data feed' +
         (sourceDate ? ' • Source date: ' + sourceDate : '') +
-        '. Data may be unavailable for some schemes; risk level is never estimated from category.';
+        '. Benchmark returns are not estimated; a verified benchmark-return series is required for a like-for-like comparison. Data may be unavailable for some schemes; risk level is never estimated from category.';
     }
 
     async function openFund(scheme) {
