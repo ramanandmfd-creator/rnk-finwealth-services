@@ -1312,7 +1312,10 @@
       document.querySelector('.close-modal').focus();
 
       try {
-        const payload = await fetchDetails(scheme.code);
+        const [payload, disclosure] = await Promise.all([
+          fetchDetails(scheme.code),
+          fetchSchemeDisclosure(scheme.code).catch(() => null)
+        ]);
         const records = recordsFromPayload(payload);
 
         if (!records.length) throw new Error('NAV history is not available for this scheme.');
