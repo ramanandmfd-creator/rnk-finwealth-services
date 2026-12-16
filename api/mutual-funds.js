@@ -98,7 +98,7 @@ function parseAmfiDirectory(text) {
     const hasExtendedLayout = Number.isFinite(extendedNav) && extendedNav > 0 && extendedNavTime !== null;
     const nav = hasExtendedLayout ? extendedNav : standardNav;
     const navTime = hasExtendedLayout ? extendedNavTime : standardNavTime;
-    if (!/^\\d+$/.test(code) || !name || !currentFundHouse || !(nav > 0) || navTime === null) return;
+    if (!/^\d+$/.test(code) || !name || !currentFundHouse || !(nav > 0) || navTime === null) return;
     latestNavTime = Math.max(latestNavTime, navTime);
     const displayName = hasExtendedLayout
       ? [name, String(fields[4] || '').trim(), String(fields[5] || '').trim()].filter(Boolean).join(' ')
