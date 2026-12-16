@@ -294,6 +294,11 @@
 
     .main { width: min(760px, 100%); min-height: calc(100vh - 78px); margin: 0 auto; padding: 0 0 42px; background: #fff; }
     .best-funds-section { padding: 25px 24px 27px; border-bottom: 8px solid #f3f5f6; background: #fff; }
+    .best-funds-periods { display:flex; gap:7px; flex-wrap:wrap; }
+    .best-period-button { border:1px solid #d9e5e8; border-radius:24px; padding:8px 13px; background:#fff; color:#355366; font:inherit; font-size:13px; font-weight:800; cursor:pointer; }
+    .best-period-button.is-active { color:#fff; border-color:#079b77; background:#079b77; }
+    .best-funds-status { margin:12px 0; color:#718692; font-size:12px; line-height:1.5; }
+    .best-fund-loading { cursor:default; }
     .best-funds-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
     .best-funds-kicker { display: block; margin-bottom: 3px; color: var(--app-green-dark); font-size: 11px; font-weight: 900; letter-spacing: .11em; text-transform: uppercase; }
     .best-funds-head h2 { margin: 0; color: #282d30; font-size: 23px; line-height: 1.2; }
@@ -514,29 +519,17 @@
     <section class="best-funds-section" id="bestFunds" aria-labelledby="bestFundsTitle">
       <div class="best-funds-head">
         <div><span class="best-funds-kicker">Popular Funds</span><h2 id="bestFundsTitle">Best Performing Funds</h2></div>
-        <span class="best-funds-period">3Y Performance</span>
+        <div class="best-funds-periods" role="group" aria-label="Popular fund return period">
+          <button type="button" class="best-period-button" data-best-period="1y">1Y</button>
+          <button type="button" class="best-period-button is-active" data-best-period="3y" aria-pressed="true">3Y</button>
+          <button type="button" class="best-period-button" data-best-period="5y">5Y</button>
+        </div>
       </div>
-      <div class="best-funds-grid">
-        <button class="best-fund-item" type="button" data-best-fund-query="SBI Gold">
-          <span class="best-fund-mark gold">SBI</span><span><strong class="best-fund-name">SBI Gold Direct Plan–Growth</strong><small class="best-fund-category">Gold Fund • Direct Growth</small></span><span class="best-fund-return"><strong>+35.65%</strong><small>3Y</small></span>
-        </button>
-        <button class="best-fund-item" type="button" data-best-fund-query="ITI Small Cap">
-          <span class="best-fund-mark red">ITI</span><span><strong class="best-fund-name">ITI Small Cap Fund Direct Growth</strong><small class="best-fund-category">Small Cap • Direct Growth</small></span><span class="best-fund-return"><strong>+25.73%</strong><small>3Y</small></span>
-        </button>
-        <button class="best-fund-item" type="button" data-best-fund-query="Bandhan Small Cap">
-          <span class="best-fund-mark">B</span><span><strong class="best-fund-name">Bandhan Small Cap Fund Direct Growth</strong><small class="best-fund-category">Small Cap • Direct Growth</small></span><span class="best-fund-return"><strong>+25.30%</strong><small>3Y</small></span>
-        </button>
-        <button class="best-fund-item" type="button" data-best-fund-query="HSBC Midcap">
-          <span class="best-fund-mark red">HSBC</span><span><strong class="best-fund-name">HSBC Midcap Fund Direct Growth</strong><small class="best-fund-category">Mid Cap • Direct Growth</small></span><span class="best-fund-return"><strong>+24.76%</strong><small>3Y</small></span>
-        </button>
-        <button class="best-fund-item" type="button" data-best-fund-query="Invesco India Small Cap">
-          <span class="best-fund-mark purple">INV</span><span><strong class="best-fund-name">Invesco India Small Cap Fund Direct Growth</strong><small class="best-fund-category">Small Cap • Direct Growth</small></span><span class="best-fund-return"><strong>+23.66%</strong><small>3Y</small></span>
-        </button>
-        <button class="best-fund-item" type="button" data-best-fund-query="Motilal Oswal Large">
-          <span class="best-fund-mark">MO</span><span><strong class="best-fund-name">Motilal Oswal Large &amp; Midcap Fund Direct Growth</strong><small class="best-fund-category">Large &amp; Mid Cap • Direct Growth</small></span><span class="best-fund-return"><strong>+22.50%</strong><small>3Y</small></span>
-        </button>
+      <p class="best-funds-status" id="bestFundsStatus" aria-live="polite">Loading live NAV performance from selected Direct Growth schemes…</p>
+      <div class="best-funds-grid" id="bestFundsGrid">
+        <div class="best-fund-item best-fund-loading"><span class="best-fund-mark">MF</span><span><strong class="best-fund-name">Loading fund data…</strong><small class="best-fund-category">Fetching NAV history</small></span><span class="best-fund-return"><strong>—</strong><small>3Y</small></span></div><div class="best-fund-item best-fund-loading"><span class="best-fund-mark">MF</span><span><strong class="best-fund-name">Loading fund data…</strong><small class="best-fund-category">Fetching NAV history</small></span><span class="best-fund-return"><strong>—</strong><small>3Y</small></span></div><div class="best-fund-item best-fund-loading"><span class="best-fund-mark">MF</span><span><strong class="best-fund-name">Loading fund data…</strong><small class="best-fund-category">Fetching NAV history</small></span><span class="best-fund-return"><strong>—</strong><small>3Y</small></span></div><div class="best-fund-item best-fund-loading"><span class="best-fund-mark">MF</span><span><strong class="best-fund-name">Loading fund data…</strong><small class="best-fund-category">Fetching NAV history</small></span><span class="best-fund-return"><strong>—</strong><small>3Y</small></span></div><div class="best-fund-item best-fund-loading"><span class="best-fund-mark">MF</span><span><strong class="best-fund-name">Loading fund data…</strong><small class="best-fund-category">Fetching NAV history</small></span><span class="best-fund-return"><strong>—</strong><small>3Y</small></span></div><div class="best-fund-item best-fund-loading"><span class="best-fund-mark">MF</span><span><strong class="best-fund-name">Loading fund data…</strong><small class="best-fund-category">Fetching NAV history</small></span><span class="best-fund-return"><strong>—</strong><small>3Y</small></span></div>
       </div>
-      <p class="best-funds-help">Tap any fund to find it in the complete fund directory below.</p>
+      <p class="best-funds-help">Returns are calculated from available NAV history. Tap any fund to find it in the complete fund directory below.</p>
     </section>
 
     <section class="search-panel" id="allFunds" aria-label="Search and filter mutual funds">
@@ -1189,6 +1182,116 @@
       if (!document.getElementById('amcFilterModal').hidden) renderAmcChoices();
     }
 
+    let bestFundsPeriod = '3y';
+    let bestFundsLoaded = false;
+    let bestFundsLoading = false;
+
+    function bestFundMark(name) {
+      const words = String(name || 'MF').replace(/mutual fund/i, '').trim().split(/\\s+/).filter(Boolean);
+      return words.slice(0, 2).map(word => word[0]).join('').toUpperCase() || 'MF';
+    }
+
+    function renderBestFunds(funds) {
+      const grid = document.getElementById('bestFundsGrid');
+      const status = document.getElementById('bestFundsStatus');
+      if (!grid) return;
+      const ranked = funds.map(fund => ({
+        ...fund,
+        value: periodReturn(fund.records, bestFundsPeriod)
+      })).filter(fund => Number.isFinite(fund.value))
+        .sort((a, b) => b.value - a.value).slice(0, 6);
+      grid.textContent = '';
+      if (!ranked.length) {
+        status.textContent = 'Selected period NAV history is not available for these schemes. Please try another period.';
+        return;
+      }
+      ranked.forEach((fund, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'best-fund-item';
+        button.addEventListener('click', () => {
+          document.getElementById('fundSearch').value = fund.name;
+          state.category = 'All';
+          state.selectedAmcs.clear();
+          applyFilters(true);
+          document.getElementById('allFunds').scrollIntoView({behavior:'smooth', block:'start'});
+        });
+        const mark = document.createElement('span');
+        mark.className = 'best-fund-mark' + (index === 0 ? ' gold' : index === 1 ? ' red' : index === 2 ? '' : index === 3 ? ' red' : index === 4 ? ' purple' : '');
+        mark.textContent = bestFundMark(fund.amc || fund.name);
+        const copy = document.createElement('span');
+        const name = document.createElement('strong');
+        name.className = 'best-fund-name';
+        name.textContent = fund.name;
+        const category = document.createElement('small');
+        category.className = 'best-fund-category';
+        category.textContent = categoryFor(fund.name) + ' • Direct Growth';
+        copy.append(name, category);
+        const result = document.createElement('span');
+        result.className = 'best-fund-return';
+        const value = document.createElement('strong');
+        value.textContent = (fund.value >= 0 ? '+' : '') + fund.value.toFixed(2) + '%';
+        const period = document.createElement('small');
+        period.textContent = bestFundsPeriod.toUpperCase();
+        result.append(value, period);
+        button.append(mark, copy, result);
+        grid.appendChild(button);
+      });
+      status.textContent = 'Ranked by ' + bestFundsPeriod.toUpperCase() + ' CAGR using latest available NAV. Sample: selected Direct Growth schemes across fund houses; not a ranking of every scheme in India.';
+    }
+
+    async function loadBestFunds(schemes) {
+      if (bestFundsLoaded || bestFundsLoading) return;
+      bestFundsLoading = true;
+      const status = document.getElementById('bestFundsStatus');
+      try {
+        const directGrowth = schemes.filter(scheme => /\\bdirect\\b/i.test(scheme.name) && /\\bgrowth\\b/i.test(scheme.name) && !/idcw|dividend|bonus/i.test(scheme.name));
+        const uniqueAmcs = new Set();
+        const candidates = [];
+        for (const scheme of directGrowth) {
+          const amc = scheme.amc || scheme.name.split(/\\s+/)[0];
+          if (uniqueAmcs.has(amc)) continue;
+          uniqueAmcs.add(amc);
+          candidates.push(scheme);
+          if (candidates.length >= 36) break;
+        }
+        if (!candidates.length) throw new Error('No Direct Growth schemes were found in the current directory.');
+        const results = [];
+        let next = 0;
+        const workers = Array.from({length:4}, async () => {
+          while (next < candidates.length) {
+            const scheme = candidates[next++];
+            try {
+              const payload = await fetchDetails(scheme.code);
+              const records = recordsFromPayload(payload);
+              if (records.length >= 2) results.push({...scheme, records});
+            } catch (error) {}
+          }
+        });
+        await Promise.all(workers);
+        if (!results.length) throw new Error('NAV history could not be loaded from the data provider.');
+        bestFundsLoaded = true;
+        window.rnkBestFundsRecords = results;
+        renderBestFunds(results);
+      } catch (error) {
+        status.textContent = 'Live popular-fund data is temporarily unavailable. Please try again later.';
+      } finally {
+        bestFundsLoading = false;
+      }
+    }
+
+    document.querySelectorAll('[data-best-period]').forEach(button => {
+      button.addEventListener('click', () => {
+        bestFundsPeriod = button.dataset.bestPeriod;
+        document.querySelectorAll('[data-best-period]').forEach(item => {
+          const active = item === button;
+          item.classList.toggle('is-active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+        renderBestFunds(window.rnkBestFundsRecords || []);
+      });
+    });
+
     async function loadDirectory() {
       const dataStatus = document.getElementById('dataStatus');
       const schemesByCode = new Map();
@@ -1204,6 +1307,7 @@
             state.directoryLoading = false;
             refreshDirectory(schemesByCode, true);
             dataStatus.textContent = `${state.schemes.length.toLocaleString('en-IN')} current schemes across ${getAmcGroups().length.toLocaleString('en-IN')} fund houses • NAV details update daily`;
+            loadBestFunds(state.schemes);
             return;
           }
         } catch (error) {
@@ -1244,6 +1348,7 @@
         dataStatus.textContent = failedPages
           ? `${directorySummary} • Some records are still updating`
           : `${directorySummary} • NAV details update daily`;
+        loadBestFunds(state.schemes);
       } catch (error) {
         state.directoryLoading = false;
         if (!document.getElementById('amcFilterModal').hidden) renderAmcChoices();
