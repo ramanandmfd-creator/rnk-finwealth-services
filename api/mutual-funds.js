@@ -87,14 +87,22 @@ function parseAmfiDirectory(text) {
     const fields = line.split(';');
     const code = String(fields[0] || '').trim();
     const name = String(fields[3] || '').trim();
-    // AMFI NAVAll.txt has 8 columns: code, two ISINs, scheme, plan, option, NAV, date.
-    const plan = String(fields[4] || '').trim();
-    const option = String(fields[5] || '').trim();
-    const nav = Number.parseFloat(fields[6]);
-    const navTime = parseAmfiDate(fields[7]);
-    if (!/^\d+$/.test(code) || !name || !currentFundHouse || !(nav > 0) || navTime === null) return;
+
+    // Current AMFI NAVAll.txt uses six columns:
+    // scheme code, two ISINs, scheme name, NAV, and NAV date.
+    // Retain compatibility with older/eight-column feeds if one is returned.
+    const standardNav = Number.parseFloat(fields[4]);
+    const standardNavTime = parseAmfiDate(fields[5]);
+    const extendedNav = Number.parseFloat(fields[6]);
+    const extendedNavTime = parseAmfiDate(fields[7]);
+    const hasExtendedLayout = Number.isFinite(extendedNav) && extendedNav > 0 && extendedNavTime !== null;
+    const nav = hasExtendedLayout ? extendedNav : standardNav;
+    const navTime = hasExtendedLayout ? extendedNavTime : standardNavTime;
+    if (!/^\\d+$/.test(code) || !name || !currentFundHouse || !(nav > 0) || navTime === null) return;
     latestNavTime = Math.max(latestNavTime, navTime);
-    const displayName = [name, plan, option].filter(Boolean).join(' ');
+    const displayName = hasExtendedLayout
+      ? [name, String(fields[4] || '').trim(), String(fields[5] || '').trim()].filter(Boolean).join(' ')
+      : name;
     rows.push({ code, name: displayName, amc: currentFundHouse, navTime });
   });
 
