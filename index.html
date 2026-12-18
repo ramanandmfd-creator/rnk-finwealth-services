@@ -81,6 +81,15 @@
     .hero-action-buttons .button.secondary { border-color: rgba(255,255,255,.48); background: rgba(255,255,255,.1); color: #fff; }
     .hero-action-buttons .button.secondary:hover { background: rgba(255,255,255,.18); }
 
+    .presentation-spotlight { position: relative; z-index: 5; padding: 22px 0; background: linear-gradient(110deg, #f4f9fc, #fff8e5); border-bottom: 1px solid #e4edf1; }
+    .presentation-card { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 21px 25px; border: 1px solid #e7d18b; border-radius: 20px; background: linear-gradient(115deg, #fff 0%, #fffdf5 58%, #eef8f6 100%); box-shadow: 0 13px 34px rgba(5,56,95,.10); }
+    .presentation-card-copy { display: flex; align-items: center; gap: 16px; }
+    .presentation-icon { flex: 0 0 auto; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 16px; background: linear-gradient(145deg, var(--navy), #087b78); color: #fff; font-size: 1.55rem; box-shadow: 0 8px 18px rgba(5,56,95,.18); }
+    .presentation-card h2 { margin: 0; color: var(--navy-deep); font-size: 1.15rem; line-height: 1.3; }
+    .presentation-card p { margin: 4px 0 0; color: var(--muted); font-size: .88rem; }
+    .presentation-card .button { flex: 0 0 auto; }
+    @media (max-width: 640px) { .presentation-spotlight { padding: 15px 0; } .presentation-card { align-items: stretch; flex-direction: column; gap: 14px; padding: 17px; } .presentation-card-copy { align-items: flex-start; gap: 12px; } .presentation-icon { width: 46px; height: 46px; border-radius: 13px; font-size: 1.3rem; } .presentation-card h2 { font-size: 1.02rem; } .presentation-card p { font-size: .8rem; } .presentation-card .button { width: 100%; } }
+
     .trust-strip { position: relative; z-index: 3; margin-top: -1px; background: var(--navy); color: #fff; }
     .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
     .trust-item { min-height: 106px; display: flex; align-items: center; gap: 13px; padding: 24px 22px; border-right: 1px solid rgba(255,255,255,.14); }
@@ -525,6 +534,18 @@
         </div>
       </div>
     </header>
+
+    <section class="presentation-spotlight" aria-label="Company presentation">
+      <div class="container">
+        <div class="presentation-card">
+          <div class="presentation-card-copy">
+            <span class="presentation-icon" aria-hidden="true">▤</span>
+            <div><h2>Get to Know RNK Finwealth Services</h2><p>View our company presentation and learn about our investment guidance and services.</p></div>
+          </div>
+          <a class="button" href="assets/RNK_Finwealth_Presentation_Refined_Risk_Wording.pptx" download>Download Company Profile <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
 
     <section class="trust-strip" aria-label="RNK Finwealth Services highlights">
       <div class="container trust-grid">
