@@ -27,6 +27,10 @@ app.get("/", (_req, res) => {
 
 app.use((_req, res) => res.status(404).send("Not found"));
 
-app.listen(port, "0.0.0.0", () => {
-  console.log("RNK Investment Receipt server listening on port " + port);
-});
+if (require.main === module) {
+  app.listen(port, "0.0.0.0", () => {
+    console.log("RNK Investment Receipt server listening on port " + port);
+  });
+}
+
+module.exports = app;
