@@ -66,12 +66,13 @@
 /* RNK premium colour refinement — preserves the existing artwork and field positions */
 .sheet{background:#fff}
 .sheet>img{
-  filter:contrast(1.10) saturate(1.16);
+  filter:contrast(1.18) saturate(1.10) brightness(1.015);
   image-rendering:auto;
 }
 .sheet .entry{
   color:#101820!important;
-  font-weight:600;
+  font-weight:700;
+  -webkit-text-stroke:.12px currentColor;
   -webkit-font-smoothing:antialiased;
   text-rendering:geometricPrecision;
 }
@@ -81,7 +82,7 @@
   text-shadow:none!important;
 }
 @media print{
-  .sheet>img{filter:contrast(1.10) saturate(1.16)!important}
+  .sheet>img{filter:contrast(1.18) saturate(1.10) brightness(1.015)!important}
   .sheet .entry{color:#101820!important}
   .sheet .entry[data-k="receiptNo"]{color:#082f66!important}
 }
