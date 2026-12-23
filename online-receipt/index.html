@@ -43,7 +43,7 @@ const keys=['sub_broker_name','sub_broker_code','receipt_no','receipt_date','cli
 let records=[],editingId=null,channel=null;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 function values(){const o={};const dateKeys=new Set(['receipt_date','investment_date','maturity_date']);keys.forEach(k=>{const raw=$('[data-f="'+k+'"]').value.trim();o[k]=dateKeys.has(k)&&raw===''?null:raw});return o}
-function fill(r={}){keys.forEach(k=>{const el=$('[data-f="'+k+'"]');el.value=r[k]??''});editingId=r.id||null}
+function dateForInput(v){if(!v)return '';const s=String(v).trim();if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;const m=s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{2,4})$/);if(m){let y=m[3];if(y.length===2)y='20'+y;return y+'-'+String(m[2]).padStart(2,'0')+'-'+String(m[1]).padStart(2,'0')}return ''}function fill(r={}){keys.forEach(k=>{const el=$('[data-f="'+k+'"]');el.value=(k==='receipt_date'||k==='investment_date'||k==='maturity_date')?dateForInput(r[k]):(r[k]??'')});editingId=r.id||null}
 function localDateParts(){const d=new Date();return {date:d.getDate(),month:d.toLocaleString('en-US',{month:'short'}).toUpperCase(),iso:[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}}
 function nextReceiptNo(){const p=localDateParts();const prefix='RNK/'+p.month+'/'+String(p.date).padStart(2,'0')+'/';const nums=records.map(r=>String(r.receipt_no||'').trim()).filter(s=>s.startsWith(prefix)).map(s=>Number(s.slice(prefix.length))).filter(n=>Number.isSafeInteger(n)&&n>0);return prefix+String((nums.length?Math.max(...nums):0)+1).padStart(2,'0')}
 function fresh(){fill({receipt_no:nextReceiptNo(),receipt_date:localDateParts().iso});}
