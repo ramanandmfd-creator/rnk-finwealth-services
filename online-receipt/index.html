@@ -17,6 +17,8 @@
 
 /* Receipt field alignment and amount suffix; retain the existing RNK layout. */
 .topfields .field input{ text-align:center; font-weight:700; }
+/* Keep the receipt/folio value close to its label instead of centering it across the full input. */
+#receiptNo{ text-align:left; padding-left:4px; }
 .money-field{display:flex;align-items:center;width:100%;min-width:0;gap:4px}
 .money-field input{flex:1 1 auto;min-width:0;text-align:center}
 .money-field span{flex:0 0 auto;font-size:12px;font-weight:800;color:#123b62;white-space:nowrap;padding-right:5px}
