@@ -42,7 +42,7 @@ const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const keys=['sub_broker_name','sub_broker_code','receipt_no','receipt_date','client_name','client_address','nominee_name','relation','bank_name','bank_branch','account_no','ifsc_code','investment_date','maturity_date','paid_by','amount_paid','scheme_name','scheme_benefit','maturity_amount','lock_in_period','notes'];
 let records=[],editingId=null,channel=null;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-function values(){const o={};keys.forEach(k=>o[k]=$('[data-f="'+k+'"]').value.trim());return o}
+function values(){const o={};const dateKeys=new Set(['receipt_date','investment_date','maturity_date']);keys.forEach(k=>{const raw=$('[data-f="'+k+'"]').value.trim();o[k]=dateKeys.has(k)&&raw===''?null:raw});return o}
 function fill(r={}){keys.forEach(k=>{const el=$('[data-f="'+k+'"]');el.value=r[k]??''});editingId=r.id||null}
 function fresh(){fill({receipt_no:'RNK/'+new Date().getFullYear()+'-'+String(Date.now()).slice(-5),receipt_date:new Date().toISOString().slice(0,10)});}
 function msg(t){$('#loginMsg').textContent=t}
