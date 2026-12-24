@@ -559,7 +559,10 @@ function authGate(){
  $('#rnkAuthForm').addEventListener('submit',async e=>{e.preventDefault();msg('लॉगिन हो रहा है...');const {error}=await sb.auth.signInWithPassword({email:$('#rnkEmail').value.trim(),password:$('#rnkPassword').value});if(error){msg('लॉगिन नहीं हुआ: '+error.message);return}$('#rnkPassword').value='';});
  $('#rnkForgot').onclick=async()=>{const email=$('#rnkEmail').value.trim();const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});msg(error?'Reset email error: '+error.message:'पासवर्ड रीसेट लिंक आपके ईमेल पर भेजा गया है।')};
 }
+let migrationPromise=null;
 async function migrateLocal(userId){
+ if(migrationPromise)return migrationPromise;
+ migrationPromise=(async()=>{
  const key='rnk_receipt_master_v2';let local=[];try{local=JSON.parse(localStorage.getItem(key)||'[]')}catch(_){}
  if(!Array.isArray(local)||!local.length||localStorage.getItem(key+'_cloud_migrated')==='yes')return;
  let done=0;
@@ -568,6 +571,8 @@ async function migrateLocal(userId){
  }
  localStorage.setItem(key+'_cloud_migrated','yes');
  if(done)alert(done+' पुराने रिकॉर्ड इस डिवाइस से ऑनलाइन डेटाबेस में कॉपी किए गए।');
+ })();
+ try{return await migrationPromise}finally{migrationPromise=null}
 }
 async function refresh(){const {data,error}=await sb.from(TABLE).select('*').order('created_at',{ascending:false});if(error){alert('रिकॉर्ड लोड नहीं हुए: '+error.message);return}records=(data||[]).map(fromDb);count();render()}
 function render(){const el=$('#list');if(!el)return;el.innerHTML='';if(!records.length){el.textContent='अभी कोई रिकॉर्ड सेव नहीं है।';return}records.forEach(d=>{const r=document.createElement('div');r.className='record';const s=document.createElement('span');s.textContent=(d.clientName||'')+' | '+(d.schemeName||'')+' | ₹'+(d.amountPaid||'');const b=document.createElement('div');const o=document.createElement('button');o.textContent='Open';o.onclick=()=>{fill(d);editingId=d.id;window.scrollTo({top:0,behavior:'smooth'})};const x=document.createElement('button');x.textContent='Delete';x.onclick=async()=>{if(confirm('यह ऑनलाइन रिकॉर्ड हटाएँ?')){const {error}=await sb.from(TABLE).delete().eq('id',d.id);if(error)alert('Delete failed: '+error.message);else await refresh()}};b.append(o,x);r.append(s,b);el.append(r)})}
@@ -575,9 +580,11 @@ function todayDMY(){const d=new Date();return String(d.getDate()).padStart(2,'0'
 function nextReceiptNo(){const d=new Date();const month=d.toLocaleString('en-US',{month:'short'}).toUpperCase();const day=String(d.getDate()).padStart(2,'0');const prefix='RNK/'+month+'/'+day+'/';const nums=records.map(r=>String(r.receiptNo||'').trim()).filter(v=>v.startsWith(prefix)).map(v=>Number(v.slice(prefix.length))).filter(n=>Number.isSafeInteger(n)&&n>0);return prefix+String((nums.length?Math.max(...nums):0)+1).padStart(2,'0')}
 function newReceipt(){editingId=null;fill({receiptNo:nextReceiptNo(),date:todayDMY()})}
 async function startNewReceipt(){await refresh();newReceipt()}
-async function saveReceipt(){const d=values();if(!d.clientName?.trim()){alert('पहले Client Name भरें।');return}const {data:u,error:ue}=await sb.auth.getUser();if(ue||!u.user){alert('लॉगिन समाप्त हुआ है। दोबारा लॉगिन करें।');await sb.auth.signOut();return}const payload=toDb(d);payload.updated_at=new Date().toISOString();let result;if(editingId){result=await sb.from(TABLE).update(payload).eq('id',editingId)}else{payload.created_by=u.user.id;result=await sb.from(TABLE).insert(payload).select('id').single();if(!result.error)editingId=result.data.id}if(result.error){alert('ऑनलाइन सेव नहीं हुआ: '+result.error.message);return}await refresh();alert('Receipt ऑनलाइन सेव हो गई। अब दूसरे डिवाइस पर भी दिखेगी।')}
-function toggleRecords(){const p=$('#panel');if(p)p.classList.toggle('hidden');render()}
-async function signedIn(session){if(!session){document.body.classList.add('rnk-locked');authGate();return}const {data,error}=await sb.from('rnk_receipt_admins').select('user_id').eq('user_id',session.user.id).maybeSingle();if(error||!data){msg('इस अकाउंट को Receipt Admin की अनुमति नहीं है।');await sb.auth.signOut();return}document.body.classList.remove('rnk-locked');$('#rnkAuthGate')?.remove();await migrateLocal(session.user.id);await refresh();if(!editingId)newReceipt();if(channel)await sb.removeChannel(channel);channel=sb.channel('rnk-receipts-live').on('postgres_changes',{event:'*',schema:'public',table:TABLE},()=>refresh()).subscribe()}
+let saveInProgress=false;
+async function saveReceipt(){if(saveInProgress)return;saveInProgress=true;const saveButton=document.querySelector('.toolbar .save');if(saveButton)saveButton.disabled=true;try{const d=values();if(!d.clientName?.trim()){alert('पहले Client Name भरें।');return}const {data:u,error:ue}=await sb.auth.getUser();if(ue||!u.user){alert('लॉगिन समाप्त हुआ है। दोबारा लॉगिन करें।');await sb.auth.signOut();return}const payload=toDb(d);payload.updated_at=new Date().toISOString();let result;if(editingId){result=await sb.from(TABLE).update(payload).eq('id',editingId)}else{payload.created_by=u.user.id;result=await sb.from(TABLE).insert(payload).select('id').single();if(!result.error)editingId=result.data.id}if(result.error){alert('ऑनलाइन सेव नहीं हुआ: '+result.error.message);return}await refresh();alert('Receipt ऑनलाइन सेव हो गई। अब दूसरे डिवाइस पर भी दिखेगी।')}finally{saveInProgress=false;if(saveButton)saveButton.disabled=false}}
+function toggleRecords(){const p=$('#panel');if(!p)return;const willOpen=p.classList.contains('hidden');p.classList.toggle('hidden',!willOpen);if(willOpen){render();p.scrollIntoView({behavior:'smooth',block:'start'})}}
+let signedInUserId=null;let signedInPromise=null;
+async function signedIn(session){if(!session){signedInUserId=null;document.body.classList.add('rnk-locked');authGate();return}if(signedInUserId===session.user.id&&signedInPromise)return signedInPromise;if(signedInUserId===session.user.id)return;signedInUserId=session.user.id;signedInPromise=(async()=>{const {data,error}=await sb.from('rnk_receipt_admins').select('user_id').eq('user_id',session.user.id).maybeSingle();if(error||!data){msg('इस अकाउंट को Receipt Admin की अनुमति नहीं है।');await sb.auth.signOut();return}document.body.classList.remove('rnk-locked');$('#rnkAuthGate')?.remove();await migrateLocal(session.user.id);await refresh();if(!editingId)newReceipt();if(channel)await sb.removeChannel(channel);channel=sb.channel('rnk-receipts-live').on('postgres_changes',{event:'*',schema:'public',table:TABLE},()=>refresh()).subscribe()})();try{await signedInPromise}finally{signedInPromise=null}}
 authGate();
 document.querySelector('.toolbar .save')?.addEventListener('click',saveReceipt);
 document.querySelector('.toolbar .records')?.addEventListener('click',toggleRecords);
