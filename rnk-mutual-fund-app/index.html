@@ -84,23 +84,22 @@ function subPage(){$("pageContent").innerHTML='<div class="panel"><div class="pa
 function investmentPage(){$("pageContent").innerHTML='<div class="panel"><div class="panelhead"><h2>Investment Register</h2><button class="btn primary" onclick="openInvestment()">+ Add Investment</button></div><div class="tablewrap"><table><thead><tr><th>Customer</th><th>Type</th><th>Invested</th><th>Current Value</th><th>Start Date</th><th>Folio</th></tr></thead><tbody>'+(investments.length?investments.map(i=>'<tr><td><strong>'+safe(customers.find(c=>c.id===i.customer_id)?.full_name||"Customer")+'</strong></td><td>'+safe(i.investment_type)+'</td><td>'+money(i.invested_amount)+'</td><td>'+money(i.current_value)+'</td><td>'+safe(i.start_date||"—")+'</td><td>'+safe(i.folio_number||"—")+'</td></tr>').join(""):'<tr><td colspan="6" class="empty">अभी कोई investment record नहीं है।</td></tr>')+'</tbody></table></div><p class="muted small">यह manual CRM register है; इसे exchange/AMC order या live NAV का प्रमाण न मानें।</p></div>'}
 function businessPage(){
  const rows=currentRole==="admin"?subs:subs.filter(s=>s.id===ownSub?.id);
- const ownerOf=c=>c.sub_distributor_id||null;
  const totalsFor=customerRows=>{
-   const ids=new Set(customerRows.map(c=>c.id));
-   const inv=investments.filter(i=>ids.has(i.customer_id));
-   return {customers:customerRows.length,records:inv.length,invested:inv.reduce((a,i)=>a+Number(i.invested_amount||0),0),value:inv.reduce((a,i)=>a+Number(i.current_value||0),0)};
+  const ids=new Set(customerRows.map(c=>c.id));
+  const inv=investments.filter(i=>ids.has(i.customer_id));
+  return {customers:customerRows.length,records:inv.length,invested:inv.reduce((a,i)=>a+Number(i.invested_amount||0),0),value:inv.reduce((a,i)=>a+Number(i.current_value||0),0)};
  };
- const directCustomers=currentRole==="admin"?customers.filter(c=>!ownerOf(c)):[];
- const direct=totalsFor(directCustomers);
- const partnerCards=rows.map(s=>({name:s.name,...totalsFor(customers.filter(c=>ownerOf(c)===s.id))}));
- const card=(name,t,sub)=>'<div class="panel"><div class="muted small">'+safe(name)+'</div><div style="font-size:26px;font-weight:900;color:var(--navy)">'+money(t.invested)+'</div><small class="muted">Invested amount recorded</small><div style="display:flex;justify-content:space-between;gap:8px;margin-top:13px;padding-top:10px;border-top:1px solid var(--line)"><span class="small muted">'+t.customers+' customers</span><span class="small muted">'+t.records+' investments</span></div><div class="small" style="margin-top:6px;color:var(--green)">Current value: '+money(t.value)+'</div>'+(sub?'<div class="small muted" style="margin-top:5px">CRM data only · not live AMC valuation</div>':'')+'</div>';
- let html='<div class="cards3">';
- if(currentRole==="admin") html+=card("RNK Direct Business",direct,true);
- html+=partnerCards.map(p=>card(p.name,p,true)).join("");
- if(!html.endsWith("</div>")) html+='</div>';
+ const direct=totalsFor(currentRole==="admin"?customers.filter(c=>!c.sub_distributor_id):[]);
+ const partnerCards=rows.map(s=>({name:s.name,...totalsFor(customers.filter(c=>c.sub_distributor_id===s.id))}));
+ const card=(name,t)=>'<div class="panel"><div class="muted small">'+safe(name)+'</div><div style="font-size:26px;font-weight:900;color:var(--navy)">'+money(t.invested)+'</div><small class="muted">Invested amount recorded</small><div style="display:flex;justify-content:space-between;gap:8px;margin-top:13px;padding-top:10px;border-top:1px solid var(--line)"><span class="small muted">'+t.customers+' customers</span><span class="small muted">'+t.records+' investments</span></div><div class="small" style="margin-top:6px;color:var(--green)">Current value: '+money(t.value)+'</div><div class="small muted" style="margin-top:5px">CRM data only · not live AMC valuation</div></div>';
+ let cards='';
+ if(currentRole==="admin") cards+=card("RNK Direct Business",direct);
+ cards+=partnerCards.map(p=>card(p.name,p)).join("");
+ if(!cards) cards='<div class="panel empty">अभी Business Split दिखाने के लिए कोई रिकॉर्ड नहीं है।</div>';
+ let html='<div class="cards3">'+cards+'</div>';
  if(currentRole==="admin"){
-   const total=totalsFor(customers);
-   html+='<div class="panel" style="margin-top:15px"><div class="panelhead"><h2>Consolidated Business</h2><span class="pill blue">Owner view</span></div><div class="stats" style="margin:0"><div class="bizcard"><small>Total customers</small><b>'+total.customers+'</b></div><div class="bizcard"><small>Investment records</small><b>'+total.records+'</b></div><div class="bizcard"><small>Total invested</small><b>'+money(total.invested)+'</b></div><div class="bizcard"><small>Recorded current value</small><b>'+money(total.value)+'</b></div></div></div>';
+  const total=totalsFor(customers);
+  html+='<div class="panel" style="margin-top:15px"><div class="panelhead"><h2>Consolidated Business</h2><span class="pill blue">Owner view</span></div><div class="stats" style="margin:0"><div class="bizcard"><small>Total customers</small><b>'+total.customers+'</b></div><div class="bizcard"><small>Investment records</small><b>'+total.records+'</b></div><div class="bizcard"><small>Total invested</small><b>'+money(total.invested)+'</b></div><div class="bizcard"><small>Recorded current value</small><b>'+money(total.value)+'</b></div></div></div>';
  }
  html+='<div class="panel" style="margin-top:15px"><h2 style="color:var(--navy);font-size:17px">Business ownership rules</h2><p>RNK Direct customers का sub_distributor_id खाली रहता है। Sub-Distributor के ग्राहक उसी Sub-Distributor ID से जुड़े रहते हैं। Admin को consolidated view मिलता है; Sub-Distributor केवल अपने assigned ग्राहक और निवेश देखता है।</p><p class="muted small">सभी रकम केवल CRM में दर्ज निवेश रिकॉर्ड से जोड़ी गई हैं। Current Value तभी भरोसेमंद होगी जब इसे अधिकृत AMC/RTA data से अपडेट किया जाए; यह live NAV या transaction confirmation नहीं है।</p></div>';
  $("pageContent").innerHTML=html;
