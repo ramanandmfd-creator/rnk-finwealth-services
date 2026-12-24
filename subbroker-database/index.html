@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rnkfinwealth Sub broker database</title>
+<style>
+:root{--navy:#073b70;--blue:#0879bd;--gold:#e8b52b;--ink:#18324a;--muted:#60778b;--bg:#f2f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#063766,#087db8);color:white;padding:22px max(18px,calc((100% - 1100px)/2));border-bottom:4px solid var(--gold)}
+.brand{font-size:22px;font-weight:800;letter-spacing:.4px}.sub{opacity:.88;margin-top:5px;font-size:13px}
+main{max-width:1100px;margin:24px auto;padding:0 16px}.panel{background:white;border:1px solid #dce8f1;border-radius:16px;padding:20px;box-shadow:0 8px 28px #123b5b0d;margin-bottom:18px}
+h2{margin:0 0 16px;color:var(--navy);font-size:19px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{font-size:12px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px}input,textarea,select{width:100%;border:1px solid #cbd9e4;border-radius:9px;padding:12px;font:inherit;color:var(--ink);background:#fff}textarea{min-height:70px;resize:vertical}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:10px;padding:12px 18px;font-weight:750;font-size:14px;cursor:pointer;background:var(--blue);color:white}button.gold{background:var(--gold);color:#24364a}button.light{background:#e9f3fa;color:var(--navy)}button:disabled{opacity:.5;cursor:not-allowed}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.search{max-width:340px}
+table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #e6edf3;font-size:13px}th{background:#f0f6fa;color:var(--navy)}.status{font-weight:700;color:#147447}.muted{color:var(--muted);font-size:13px}.hidden{display:none!important}.msg{margin-top:10px;color:#a23a24;font-size:13px}
+@media(max-width:650px){main{margin:14px auto}.panel{padding:15px}.grid{grid-template-columns:1fr}.brand{font-size:19px}table{display:block;overflow-x:auto;white-space:nowrap}}
+</style>
+</head>
+<body>
+<header><div class="brand">RNK FINWEALTH SERVICES</div><div class="sub">SUB-BROKER DATABASE · ADMIN DESK</div></header>
+<main>
+<section class="panel" id="loginPanel"><h2>Admin Login</h2><p class="muted">Sign in with your authorized RNK administrator account.</p>
+<div class="grid"><div><label>Email</label><input id="email" type="email" autocomplete="username" placeholder="Admin email"></div><div><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password"></div></div>
+<div class="actions"><button id="loginBtn">Secure Login</button></div><div class="msg" id="loginMsg"></div></section>
+<section id="appPanel" class="hidden">
+<div class="panel topline"><div><h2 style="margin:0">Sub-Broker Records</h2><div class="muted">Records are stored in the RNK database.</div></div><button class="light" id="logoutBtn">Log out</button></div>
+<div class="panel"><h2 id="formTitle">Add Sub-Broker</h2><form id="recordForm"><input type="hidden" id="recordId">
+<div class="grid">
+<div><label>Sub-Broker Name *</label><input id="name" required maxlength="120"></div>
+<div><label>Login ID / User Code</label><input id="code" maxlength="60"></div>
+<div><label>Member ARN Code</label><input id="arn" maxlength="60"></div>
+<div><label>Sub-Broker ARN Code</label><input id="subarn" maxlength="60"></div>
+<div><label>Mobile</label><input id="phone" type="tel" maxlength="20"></div>
+<div><label>Email</label><input id="recordEmail" type="email" maxlength="180"></div>
+<div><label>Settlement No.</label><input id="settlement" maxlength="80"></div>
+<div><label>Status</label><select id="active"><option value="true">ACTIVE</option><option value="false">INACTIVE</option></select></div>
+<div style="grid-column:1/-1"><label>Address</label><textarea id="address"></textarea></div>
+<div style="grid-column:1/-1"><label>Notes</label><textarea id="notes"></textarea></div>
+</div><div class="actions"><button type="submit" id="saveBtn">Save Details</button><button type="button" class="light" id="newBtn">New Record</button></div><div class="msg" id="formMsg"></div></form></div>
+<div class="panel"><div class="topline"><h2 style="margin:0">Saved Records</h2><input class="search" id="search" placeholder="Search name, code, mobile..."></div>
+<div id="recordsWrap"><p class="muted">Loading records…</p></div></div>
+</section>
+</main>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.89.0';
+const supabase=createClient('https://jsjcuryghzlnzztjwclh.supabase.co','sb_publishable_wJCVSpucBEd5-RSQMV1L_Q_RQ4Gilm7');
+const $=id=>document.getElementById(id);let rows=[];
+function message(id,text){$(id).textContent=text}
+function resetForm(){$('recordForm').reset();$('recordId').value='';$('formTitle').textContent='Add Sub-Broker';message('formMsg','')}
+function showApp(user){$('loginPanel').classList.add('hidden');$('appPanel').classList.remove('hidden');message('formMsg','');loadRecords()}
+async function loadRecords(){ $('recordsWrap').innerHTML='<p class="muted">Loading records…</p>';const {data,error}=await supabase.from('sub_distributors').select('id,name,phone,email,arn_code,distributor_code,address,is_active,notes,created_at').order('created_at',{ascending:false});if(error){$('recordsWrap').textContent='Records could not be loaded: '+error.message;return}rows=data||[];renderRows()}
+function renderRows(){const q=$('search').value.toLowerCase();const filtered=rows.filter(r=>[r.name,r.phone,r.email,r.arn_code,r.distributor_code].some(v=>(v||'').toLowerCase().includes(q)));if(!filtered.length){$('recordsWrap').innerHTML='<p class="muted">No records found.</p>';return}
+const table=document.createElement('table');table.innerHTML='<thead><tr><th>Name</th><th>Login / Code</th><th>ARN</th><th>Mobile</th><th>Status</th><th>Action</th></tr></thead>';const body=document.createElement('tbody');
+for(const r of filtered){const tr=document.createElement('tr');for(const v of [r.name,r.distributor_code||'—',r.arn_code||'—',r.phone||'—']){const td=document.createElement('td');td.textContent=v;tr.appendChild(td)}const st=document.createElement('td');st.innerHTML=r.is_active?'<span class="status">ACTIVE</span>':'INACTIVE';tr.appendChild(st);const action=document.createElement('td');const b=document.createElement('button');b.className='light';b.textContent='Open';b.onclick=()=>editRecord(r);action.appendChild(b);tr.appendChild(action);body.appendChild(tr)}table.appendChild(body);$('recordsWrap').replaceChildren(table)}
+function editRecord(r){$('recordId').value=r.id;$('name').value=r.name||'';$('code').value=r.distributor_code||'';$('arn').value=r.arn_code||'';$('subarn').value=r.euin_code||'';$('phone').value=r.phone||'';$('recordEmail').value=r.email||'';$('settlement').value='';$('active').value=String(r.is_active);$('address').value=r.address||'';$('notes').value=r.notes||'';$('formTitle').textContent='Open / Update Sub-Broker';window.scrollTo({top:0,behavior:'smooth'})}
+$('loginBtn').onclick=async()=>{message('loginMsg','');const {data,error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){message('loginMsg',error.message);return}showApp(data.user)};
+$('logoutBtn').onclick=async()=>{await supabase.auth.signOut();$('appPanel').classList.add('hidden');$('loginPanel').classList.remove('hidden')};
+$('recordForm').onsubmit=async e=>{e.preventDefault();$('saveBtn').disabled=true;message('formMsg','Saving…');const payload={name:$('name').value.trim(),distributor_code:$('code').value.trim()||null,arn_code:$('arn').value.trim()||null,euin_code:$('subarn').value.trim()||null,phone:$('phone').value.trim()||null,email:$('recordEmail').value.trim()||null,address:$('address').value.trim()||null,notes:$('notes').value.trim()||null,is_active:$('active').value==='true'};const id=$('recordId').value;const result=id?await supabase.from('sub_distributors').update(payload).eq('id',id).select().single():await supabase.from('sub_distributors').insert(payload).select().single();$('saveBtn').disabled=false;if(result.error){message('formMsg','Save failed: '+result.error.message);return}message('formMsg','Saved successfully.');resetForm();await loadRecords()};
+$('newBtn').onclick=resetForm;$('search').oninput=renderRows;
+const {data:{session}}=await supabase.auth.getSession();if(session)showApp(session.user);
+</script>
+</body></html>
