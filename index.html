@@ -99,6 +99,15 @@
     .research-card .button { flex: 0 0 auto; }
     @media (max-width: 640px) { .research-spotlight { padding: 15px 0; } .research-card { align-items: stretch; flex-direction: column; gap: 14px; padding: 17px; } .research-card-copy { align-items: flex-start; gap: 12px; } .research-icon { width: 46px; height: 46px; border-radius: 13px; } .research-card h2 { font-size: 1.05rem; } .research-card p { font-size: .82rem; } .research-card .button { width: 100%; } }
 
+    .registration-spotlight { padding: 22px 0; background: linear-gradient(110deg, #fff8e7, #edf7fb); border-bottom: 1px solid var(--line); }
+    .registration-card { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 25px; border: 1px solid #e7d18b; border-left: 5px solid var(--gold); border-radius: 20px; background: #fff; box-shadow: 0 13px 34px rgba(5,56,95,.09); }
+    .registration-card-copy { display: flex; align-items: center; gap: 16px; }
+    .registration-icon { flex: 0 0 auto; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 16px; background: linear-gradient(145deg, var(--navy), #087b78); color: #fff; font-size: 1.5rem; font-weight: 900; }
+    .registration-card h2 { margin: 0; color: var(--navy-deep); font-size: 1.2rem; line-height: 1.3; }
+    .registration-card p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+    .registration-card .button { flex: 0 0 auto; }
+    @media (max-width: 640px) { .registration-spotlight { padding: 15px 0; } .registration-card { align-items: stretch; flex-direction: column; gap: 14px; padding: 17px; } .registration-card-copy { align-items: flex-start; gap: 12px; } .registration-icon { width: 46px; height: 46px; border-radius: 13px; } .registration-card h2 { font-size: 1.05rem; } .registration-card p { font-size: .82rem; } .registration-card .button { width: 100%; } }
+
     .trust-strip { position: relative; z-index: 3; margin-top: -1px; background: var(--navy); color: #fff; }
     .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
     .trust-item { min-height: 106px; display: flex; align-items: center; gap: 13px; padding: 24px 22px; border-right: 1px solid rgba(255,255,255,.14); }
@@ -566,6 +575,18 @@
             <div><h2>Explore Mutual Funds with Fund Research</h2><p>Search schemes and fund houses, check latest NAV and returns, view NAV trends, and compare up to 3 funds.</p></div>
           </div>
           <a class="button" href="research.html">Open Fund Research <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="registration-spotlight" aria-label="New client registration and online KYC">
+      <div class="container">
+        <div class="registration-card">
+          <div class="registration-card-copy">
+            <span class="registration-icon" aria-hidden="true">✓</span>
+            <div><h2>New Client? Start Registration &amp; Online KYC</h2><p>Share your basic details with RNK and access official online KYC options from CAMS and NSE KRA.</p></div>
+          </div>
+          <a class="button" href="client-registration.html">Client Registration &amp; KYC <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
