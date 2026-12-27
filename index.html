@@ -106,7 +106,9 @@
     .registration-card h2 { margin: 0; color: var(--navy-deep); font-size: 1.2rem; line-height: 1.3; }
     .registration-card p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
     .registration-card .button { flex: 0 0 auto; }
-    @media (max-width: 640px) { .registration-spotlight { padding: 15px 0; } .registration-card { align-items: stretch; flex-direction: column; gap: 14px; padding: 17px; } .registration-card-copy { align-items: flex-start; gap: 12px; } .registration-icon { width: 46px; height: 46px; border-radius: 13px; } .registration-card h2 { font-size: 1.05rem; } .registration-card p { font-size: .82rem; } .registration-card .button { width: 100%; } }
+    .registration-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 10px; }
+    .registration-actions .button.secondary { border-color: rgba(5,56,95,.28); background: #fff; color: var(--navy); box-shadow: none; }
+    @media (max-width: 640px) { .registration-spotlight { padding: 15px 0; } .registration-card { align-items: stretch; flex-direction: column; gap: 14px; padding: 17px; } .registration-card-copy { align-items: flex-start; gap: 12px; } .registration-icon { width: 46px; height: 46px; border-radius: 13px; } .registration-card h2 { font-size: 1.05rem; } .registration-card p { font-size: .82rem; } .registration-actions { flex-direction: column; } .registration-actions .button { width: 100%; } }
 
     .trust-strip { position: relative; z-index: 3; margin-top: -1px; background: var(--navy); color: #fff; }
     .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
@@ -584,9 +586,12 @@
         <div class="registration-card">
           <div class="registration-card-copy">
             <span class="registration-icon" aria-hidden="true">✓</span>
-            <div><h2>New Client? Start Registration &amp; Online KYC</h2><p>Share your basic details with RNK and access official online KYC options from CAMS and NSE KRA.</p></div>
+            <div><h2>New Client? Start Here</h2><p>Choose client registration or complete your online KYC through the official provider portal.</p></div>
           </div>
-          <a class="button" href="client-registration.html">Client Registration &amp; KYC <span aria-hidden="true">→</span></a>
+          <div class="registration-actions">
+            <a class="button" href="client-registration.html">Client Registration <span aria-hidden="true">→</span></a>
+            <a class="button secondary" href="https://www.camsonline.com/Investors/Transactions/KYC/Paper-less-KYC" target="_blank" rel="noopener noreferrer">Online KYC – CAMS <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </div>
     </section>
