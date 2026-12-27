@@ -52,7 +52,7 @@
 <section class="card"><h2>5. एन्क्रिप्टेड फाइल बनाएँ</h2>
 <div class="grid"><div class="field"><label for="pass">फाइल पासवर्ड (कम-से-कम 12 अक्षर) *</label><input id="pass" type="password" minlength="12" autocomplete="new-password" required></div><div class="field"><label for="pass2">पासवर्ड दोबारा लिखें *</label><input id="pass2" type="password" minlength="12" autocomplete="new-password" required></div></div>
 <p class="hint">मजबूत, अलग पासवर्ड रखें। पासवर्ड ग्राहक और RNK के बीच फोन कॉल पर साझा करें; फाइल के साथ एक ही WhatsApp संदेश में न भेजें।</p>
-<div class="actions"><button class="btn gold" type="submit">Encrypt करके फाइल डाउनलोड करें</button><button class="btn alt" type="reset">फॉर्म साफ करें</button></div><div class="status" id="status" role="status" aria-live="polite"></div></section>
+<div class="actions"><button class="btn gold" type="submit">Encrypt करके फाइल तैयार करें</button><button class="btn" id="shareFile" type="button" hidden>WhatsApp पर सुरक्षित फाइल शेयर करें</button><button class="btn alt" type="reset">फॉर्म साफ करें</button></div><div class="status" id="status" role="status" aria-live="polite"></div></section>
 </form>
 <section class="card" id="decryptCard"><h2>RNK Admin: ग्राहक की एन्क्रिप्टेड फाइल खोलें</h2><p class="small">ग्राहक से मिली .rnkenc फाइल चुनें और अलग से मिला पासवर्ड डालें। डिक्रिप्शन भी इसी डिवाइस/ब्राउज़र में होगा; कोई डेटा सर्वर पर नहीं भेजा जाएगा।</p>
 <div class="grid"><div class="field"><label for="file">Encrypted file</label><input id="file" type="file" accept=".rnkenc,.json,application/json"></div><div class="field"><label for="openPass">पासवर्ड</label><input id="openPass" type="password" autocomplete="off"></div></div>
@@ -62,6 +62,7 @@
 <script>
 const enc = new TextEncoder(), dec = new TextDecoder();
 const statusEl = document.getElementById('status');
+let lastEncryptedFile = null;
 function b64(bytes){let s='';bytes.forEach(b=>s+=String.fromCharCode(b));return btoa(s)}
 function unb64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
 async function deriveKey(password,salt){const base=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
@@ -76,10 +77,26 @@ document.getElementById('clientForm').addEventListener('submit',async e=>{
  try{
   const key=await deriveKey(p,salt),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(data)));
   const payload={format:'RNK-ENCRYPTED-CLIENT-V1',kdf:'PBKDF2-SHA256-310000',cipher:'AES-256-GCM',salt:b64(salt),iv:b64(iv),data:b64(new Uint8Array(cipher))};
-  const blob=new Blob([JSON.stringify(payload)],{type:'application/octet-stream'}),url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download='RNK-Client-'+(data.fields['पूरा नाम']||'Details').replace(/[^a-zA-Z0-9-]/g,'_')+'.rnkenc';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
-  statusEl.textContent='Encrypted फाइल डाउनलोड हो गई। अब फॉर्म साफ करें और पासवर्ड अलग माध्यम से साझा करें।';
+  const blob=new Blob([JSON.stringify(payload)],{type:'application/octet-stream'});
+  const filename='RNK-Client-'+(data.fields['पूरा नाम']||'Details').replace(/[^a-zA-Z0-9-]/g,'_')+'.rnkenc';
+  lastEncryptedFile=new File([blob],filename,{type:'application/octet-stream'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  document.getElementById('shareFile').hidden=false;
+  statusEl.textContent='Encrypted फाइल तैयार और डाउनलोड हो गई। अब “WhatsApp पर सुरक्षित फाइल शेयर करें” दबाएँ और RNK नंबर 9817714501 चुनें। पासवर्ड अलग फोन कॉल पर बताएँ।';
  }catch(err){statusEl.textContent='फाइल नहीं बन पाई। कृपया दोबारा प्रयास करें।'}
+});
+document.getElementById('shareFile').addEventListener('click',async()=>{
+ if(!lastEncryptedFile){statusEl.textContent='पहले फॉर्म भरकर encrypted फाइल तैयार करें।';return}
+ try{
+  if(navigator.canShare&&navigator.canShare({files:[lastEncryptedFile]})&&navigator.share){
+   await navigator.share({files:[lastEncryptedFile],title:'RNK Client Details - Encrypted',text:'Namaste RNK, client details ki encrypted file attached hai. Password alag phone call par share karunga/karungi. Kripya WhatsApp par RNK FINWEALTH SERVICES (9817714501) select karein.'});
+   statusEl.textContent='Share menu खुल गया। WhatsApp चुनकर RNK FINWEALTH SERVICES (9817714501) को भेजें।';
+  }else{
+   statusEl.textContent='इस फोन/ब्राउज़र में file sharing उपलब्ध नहीं है। डाउनलोड की गई .rnkenc फाइल WhatsApp में attach करके RNK नंबर 9817714501 पर भेजें।';
+   window.open('https://wa.me/919817714501?text='+encodeURIComponent('Namaste RNK, main encrypted client details file bhej raha/rahi hoon. Password alag phone call par share karunga/karungi.'),'_blank','noopener');
+  }
+ }catch(err){if(err&&err.name==='AbortError'){statusEl.textContent='Sharing रद्द हुआ। फाइल डाउनलोड में सुरक्षित है; आप बाद में WhatsApp में attach कर सकते हैं।'}else{statusEl.textContent='फाइल share नहीं हो पाई। डाउनलोड की गई फाइल WhatsApp में attach करके RNK नंबर 9817714501 पर भेजें।'}}
 });
 let decrypted=null;
 document.getElementById('decrypt').addEventListener('click',async()=>{
