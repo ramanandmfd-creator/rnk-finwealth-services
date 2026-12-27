@@ -104,6 +104,10 @@
     .new-client-heading { display: flex; align-items: center; gap: 12px; }
     .new-client-mark { flex: 0 0 auto; width: 43px; height: 43px; display: grid; place-items: center; border-radius: 12px; background: #eaf4f8; color: var(--navy); font-size: 1.2rem; font-weight: 900; }
     .new-client-heading h2 { margin: 0; color: var(--navy-deep); font-size: 1.08rem; line-height: 1.3; }
+    .new-client-en { color: var(--muted); font-weight: 650; }
+    .new-client-link strong .new-client-en { color: #456477; font-weight: 750; }
+    .new-client-link small .new-client-en { color: #748895; }
+    @media (max-width: 480px) { .new-client-heading h2 { font-size: .94rem; } .new-client-en { display: inline; } }
     .new-client-heading p { margin: 3px 0 0; color: var(--muted); font-size: .8rem; }
     .new-client-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
     .new-client-link { min-height: 68px; display: flex; align-items: center; gap: 9px; padding: 10px; border: 1px solid var(--line); border-radius: 11px; background: #fbfdfe; color: var(--navy); transition: border-color .18s ease, background .18s ease, transform .18s ease; }
@@ -565,18 +569,18 @@
       </div>
     </header>
 
-    <section class="new-client-hub" aria-label="New client options">
+    <section class="new-client-hub" aria-label="New client options / नए क्लाइंट के विकल्प">
       <div class="container">
         <div class="new-client-panel">
           <div class="new-client-heading">
             <span class="new-client-mark" aria-hidden="true">✓</span>
-            <div><h2>नए क्लाइंट हैं? यहाँ से शुरू करें</h2><p>अपनी जरूरत के अनुसार एक विकल्प चुनें।</p></div>
+            <div><h2>नए क्लाइंट हैं? यहाँ से शुरू करें <span class="new-client-en">| New Client? Start Here</span></h2><p>अपनी जरूरत के अनुसार विकल्प चुनें <span class="new-client-en">| Choose an option to get started</span></p></div>
           </div>
           <div class="new-client-links">
-            <a class="new-client-link primary" href="client-registration.html"><span class="new-client-link-icon" aria-hidden="true">＋</span><span><strong>Client Enquiry</strong><small>निवेश की जानकारी और संपर्क</small></span><b aria-hidden="true">→</b></a>
-            <a class="new-client-link" href="offline-client-details.html"><span class="new-client-link-icon" aria-hidden="true">▤</span><span><strong>Secure Client Form</strong><small>गोपनीय जानकारी सुरक्षित भेजें</small></span><b aria-hidden="true">→</b></a>
-            <a class="new-client-link" href="https://www.camsonline.com/Investors/Transactions/KYC/Paper-less-KYC" target="_blank" rel="noopener noreferrer"><span class="new-client-link-icon" aria-hidden="true">✓</span><span><strong>Online KYC – CAMS</strong><small>खुद ऑनलाइन KYC करें</small></span><b aria-hidden="true">↗</b></a>
-            <a class="new-client-link" href="https://www.nseinvest.com/nsemfdesk/login.htm" target="_blank" rel="noopener noreferrer"><span class="new-client-link-icon" aria-hidden="true">↗</span><span><strong>NSE MF – Distributor</strong><small>डिस्ट्रिब्यूटर क्लाइंट रजिस्ट्रेशन</small></span><b aria-hidden="true">↗</b></a>
+            <a class="new-client-link primary" href="client-registration.html"><span class="new-client-link-icon" aria-hidden="true">＋</span><span><strong>क्लाइंट पूछताछ <span class="new-client-en">| Client Enquiry</span></strong><small>निवेश की जानकारी और संपर्क <span class="new-client-en">| Investment enquiry</span></small></span><b aria-hidden="true">→</b></a>
+            <a class="new-client-link" href="offline-client-details.html"><span class="new-client-link-icon" aria-hidden="true">▤</span><span><strong>सुरक्षित क्लाइंट फॉर्म <span class="new-client-en">| Secure Client Form</span></strong><small>गोपनीय जानकारी सुरक्षित भेजें <span class="new-client-en">| Share details securely</span></small></span><b aria-hidden="true">→</b></a>
+            <a class="new-client-link" href="https://www.camsonline.com/Investors/Transactions/KYC/Paper-less-KYC" target="_blank" rel="noopener noreferrer"><span class="new-client-link-icon" aria-hidden="true">✓</span><span><strong>ऑनलाइन KYC – CAMS <span class="new-client-en">| Online KYC – CAMS</span></strong><small>खुद ऑनलाइन KYC करें <span class="new-client-en">| Complete KYC online</span></small></span><b aria-hidden="true">↗</b></a>
+            <a class="new-client-link" href="https://www.nseinvest.com/nsemfdesk/login.htm" target="_blank" rel="noopener noreferrer"><span class="new-client-link-icon" aria-hidden="true">↗</span><span><strong>NSE MF – डिस्ट्रीब्यूटर <span class="new-client-en">| Distributor</span></strong><small>डिस्ट्रिब्यूटर द्वारा क्लाइंट रजिस्ट्रेशन <span class="new-client-en">| Distributor client registration</span></small></span><b aria-hidden="true">↗</b></a>
           </div>
         </div>
       </div>
