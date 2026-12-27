@@ -20,6 +20,7 @@
 <section class="card"><h2>1. ग्राहक की व्यक्तिगत जानकारी / Personal Information</h2><div class="grid">
 <div class="field"><label for="name">पूरा नाम (PAN के अनुसार) *<span class="en">Full Name (as per PAN)</span></label><input id="name" name="पूरा नाम" autocomplete="name" required></div>
 <div class="field"><label for="pan">PAN *</label><input id="pan" name="PAN" maxlength="10" autocapitalize="characters" required></div>
+<div class="field"><label for="aadhaar">आधार नंबर (वैकल्पिक) <span class="en">Aadhaar Number (Optional)</span></label><input id="aadhaar" name="आधार नंबर" type="password" inputmode="numeric" pattern="[0-9]{12}" minlength="12" maxlength="12" autocomplete="off" title="12 अंकों का आधार नंबर दर्ज करें / Enter the 12-digit Aadhaar number"><p class="hint">केवल आवश्यक होने पर और ग्राहक की सहमति से भरें। यह एन्क्रिप्टेड फाइल में सुरक्षित रहेगा। <span class="en">Enter only if necessary and with the customer’s consent. It will be stored in the encrypted file.</span></p></div>
 <div class="field"><label for="dob">जन्म तिथि *<span class="en">Date of Birth</span></label><input id="dob" name="जन्म तिथि" type="date" required></div>
 <div class="field"><label for="gender">लिंग</label><select id="gender" name="लिंग"><option value="">चुनें / Select</option><option>पुरुष / Male</option><option>महिला / Female</option><option>अन्य / Other</option></select></div>
 <div class="field"><label for="mobile">मोबाइल नंबर *<span class="en">Mobile Number</span></label><input id="mobile" name="मोबाइल नंबर" type="tel" inputmode="numeric" maxlength="10" required></div>
