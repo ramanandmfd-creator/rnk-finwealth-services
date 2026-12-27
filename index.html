@@ -90,6 +90,15 @@
     .presentation-card .button { flex: 0 0 auto; }
     @media (max-width: 640px) { .presentation-spotlight { padding: 15px 0; } .presentation-card { align-items: stretch; flex-direction: column; gap: 14px; padding: 17px; } .presentation-card-copy { align-items: flex-start; gap: 12px; } .presentation-icon { width: 46px; height: 46px; border-radius: 13px; font-size: 1.3rem; } .presentation-card h2 { font-size: 1.02rem; } .presentation-card p { font-size: .8rem; } .presentation-card .button { width: 100%; } }
 
+    .research-spotlight { padding: 22px 0; background: linear-gradient(110deg, #edf7fb, #f0fbf7); border-bottom: 1px solid var(--line); }
+    .research-card { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 25px; border: 1px solid #b9d9e5; border-left: 5px solid var(--green); border-radius: 20px; background: #fff; box-shadow: 0 13px 34px rgba(5,56,95,.09); }
+    .research-card-copy { display: flex; align-items: center; gap: 16px; }
+    .research-icon { flex: 0 0 auto; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 16px; background: linear-gradient(145deg, var(--navy), #087b78); color: #fff; font-size: 1.5rem; font-weight: 900; }
+    .research-card h2 { margin: 0; color: var(--navy-deep); font-size: 1.2rem; line-height: 1.3; }
+    .research-card p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+    .research-card .button { flex: 0 0 auto; }
+    @media (max-width: 640px) { .research-spotlight { padding: 15px 0; } .research-card { align-items: stretch; flex-direction: column; gap: 14px; padding: 17px; } .research-card-copy { align-items: flex-start; gap: 12px; } .research-icon { width: 46px; height: 46px; border-radius: 13px; } .research-card h2 { font-size: 1.05rem; } .research-card p { font-size: .82rem; } .research-card .button { width: 100%; } }
+
     .trust-strip { position: relative; z-index: 3; margin-top: -1px; background: var(--navy); color: #fff; }
     .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
     .trust-item { min-height: 106px; display: flex; align-items: center; gap: 13px; padding: 24px 22px; border-right: 1px solid rgba(255,255,255,.14); }
@@ -544,6 +553,18 @@
             <div><h2>Get to Know RNK Finwealth Services</h2><p>View our company presentation and learn about our investment guidance and services.</p></div>
           </div>
           <a class="button" href="assets/RNK_Finwealth_Presentation_Refined_Risk_Wording.pptx" download>Financial Literacy Presentation <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="research-spotlight" aria-label="Fund Research">
+      <div class="container">
+        <div class="research-card">
+          <div class="research-card-copy">
+            <span class="research-icon" aria-hidden="true">↗</span>
+            <div><h2>Explore Mutual Funds with Fund Research</h2><p>Search schemes and fund houses, check latest NAV and returns, view NAV trends, and compare up to 3 funds.</p></div>
+          </div>
+          <a class="button" href="research.html">Open Fund Research <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
