@@ -42,7 +42,7 @@ if(c.error)throw c.error;
 let inv=await sb.from('investments').select('id,customer_id,sub_distributor_id,investment_name,principal_amount,investment_date,maturity_date,lock_in_period');
 if(inv.error)throw inv.error;
 records=(c.data||[]).map(cu=>{let i=(inv.data||[]).find(x=>x.customer_id===cu.id);let s=subs.find(x=>x.id===cu.sub_distributor_id);return {id:cu.id,subId:cu.sub_distributor_id,subCode:s?.distributor_code,subName:s?.full_name,customer:cu.full_name,nominee:cu.nominee_name,relation:cu.nominee_relation,amount:i?.principal_amount||0,investDate:i?.investment_date||'',maturity:i?.maturity_date||'',scheme:i?.investment_name||'',lock:i?.lock_in_period||'',remarks:cu.remarks||''}});
-let rr=await sb.from('rnk_receipt_records').select('id,receipt_number,sub_distributor_id,sub_distributor_code,receipt_data,created_at').order('created_at',{ascending:false});
+if(isAdmin){for(const sub of subs){let {error:syncError}=await sb.from('rnk_receipt_records').update({sub_distributor_id:sub.id,sub_distributor_code:sub.distributor_code,updated_at:new Date().toISOString()}).is('sub_distributor_id',null).ilike('sub_distributor_code',sub.distributor_code);if(syncError)console.warn('Pending receipt sync:',syncError.message)}}let rr=await sb.from('rnk_receipt_records').select('id,receipt_number,sub_distributor_id,sub_distributor_code,receipt_data,created_at').order('created_at',{ascending:false});
 if(rr.error)throw rr.error;receipts=rr.data||[];
 render();
 }
