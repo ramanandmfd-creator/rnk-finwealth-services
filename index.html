@@ -960,6 +960,44 @@
   }
 </style>
 
+
+<style id="rnk-final-brand-size-and-star-removal">
+  /* In the greeting card, give the RNK brand equal visual importance to the year. */
+  .new-year-greeting .new-year-greeting-inner > .eyebrow {
+    display:block !important;
+    margin:0 0 10px !important;
+    color:#ffe08a !important;
+    font-size:clamp(1.25rem,2.5vw,1.85rem) !important;
+    font-weight:950 !important;
+    letter-spacing:.11em !important;
+    line-height:1.15 !important;
+    text-shadow:0 2px 10px rgba(0,0,0,.28) !important;
+  }
+  .new-year-greeting .new-year-greeting-inner > .eyebrow .sparkle { display:none !important; }
+  .new-year-greeting .new-year-greeting-inner > h1 {
+    font-size:clamp(1.55rem,3.5vw,2.8rem) !important;
+    line-height:1.05 !important;
+    margin-top:3px !important;
+  }
+  .new-year-greeting .new-year-greeting-inner > h1 span { font-size:.88em !important; }
+  /* The stray gold stars were pseudo-elements on the white wish panel. Remove both. */
+  .new-year-wishes p.new-year-single-wish::before,
+  .new-year-wishes p.new-year-single-wish::after {
+    content:none !important; display:none !important;
+  }
+  @media(max-width:640px) {
+    .new-year-greeting .new-year-greeting-inner > .eyebrow {
+      font-size:clamp(1.22rem,5.1vw,1.55rem) !important;
+      letter-spacing:.055em !important;
+      margin-bottom:10px !important;
+    }
+    .new-year-greeting .new-year-greeting-inner > h1 {
+      font-size:clamp(1.48rem,6vw,2rem) !important;
+    }
+    .new-year-greeting .new-year-greeting-inner > h1 span { font-size:.88em !important; }
+  }
+</style>
+
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
