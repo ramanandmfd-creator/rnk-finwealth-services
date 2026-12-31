@@ -745,6 +745,62 @@
     }
   </style>
 
+
+<style id="rnk-brand-first-final-layout">
+  /* Make the company name the primary identity; keep the seasonal greeting secondary. */
+  .nav-shell .nav { min-height: 94px !important; }
+  .nav-shell .nav > .logo {
+    flex: 1 1 auto !important; min-width: 0 !important; gap: 13px !important;
+    align-items: center !important; padding: 5px 8px 7px 2px !important;
+  }
+  .nav-shell .nav > .logo .logo-mark {
+    flex: 0 0 105px !important; width: 105px !important; height: 62px !important;
+    font-size: 3.25rem !important; letter-spacing: -5px !important;
+    color: #0877b5 !important;
+  }
+  .nav-shell .nav > .logo .logo-mark::after { top: 25px !important; height: 5px !important; }
+  .nav-shell .nav > .logo .logo-arrow { right: -5px !important; top: 0 !important; font-size: 1.45rem !important; }
+  .nav-shell .nav > .logo .logo-copy { min-width: 0 !important; }
+  .nav-shell .nav > .logo .logo-copy strong {
+    display: block !important; font-size: clamp(1.55rem, 2.25vw, 2rem) !important;
+    line-height: 1.05 !important; letter-spacing: .015em !important;
+    font-weight: 950 !important; color: #022943 !important;
+    white-space: nowrap !important;
+  }
+  .nav-shell .nav > .logo .logo-copy span {
+    font-size: .7rem !important; line-height: 1.2 !important;
+    letter-spacing: .18em !important; margin-top: 7px !important;
+  }
+  /* Keep fireworks behind all greeting copy so they never cross letters. */
+  .new-year-greeting .rnk-fireworks { z-index: 0 !important; }
+  .new-year-greeting .new-year-greeting-inner { position: relative !important; z-index: 4 !important; }
+  .new-year-greeting .festive, .new-year-greeting .balloons { z-index: 2 !important; }
+  .new-year-greeting .sparkle { animation: none !important; }
+  .new-year-greeting h1 { font-size: clamp(1.75rem, 4.2vw, 3.35rem) !important; line-height: 1.06 !important; }
+  .new-year-greeting h1 span { font-size: 1.02em !important; }
+  @media (max-width: 640px) {
+    .nav-shell .nav { min-height: 76px !important; gap: 5px !important; }
+    .nav-shell .nav > .logo { gap: 7px !important; padding-right: 0 !important; }
+    .nav-shell .nav > .logo .logo-mark {
+      flex-basis: 72px !important; width: 72px !important; height: 48px !important;
+      font-size: 2.2rem !important; letter-spacing: -3.5px !important;
+    }
+    .nav-shell .nav > .logo .logo-mark::after { top: 19px !important; height: 4px !important; }
+    .nav-shell .nav > .logo .logo-copy strong {
+      font-size: clamp(1.08rem, 4.6vw, 1.35rem) !important;
+      letter-spacing: -.015em !important; white-space: nowrap !important;
+    }
+    .nav-shell .nav > .logo .logo-copy span {
+      font-size: .54rem !important; letter-spacing: .12em !important; margin-top: 5px !important;
+    }
+    .new-year-greeting { padding: 40px 14px 43px !important; }
+    .new-year-greeting h1 { font-size: clamp(1.65rem, 7.2vw, 2.55rem) !important; }
+    .new-year-greeting h1 span { font-size: .98em !important; }
+    .new-year-greeting .wish { position: relative; z-index: 5; }
+    .new-year-greeting .new-year-single-wish { position: relative; z-index: 5; }
+  }
+</style>
+
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
