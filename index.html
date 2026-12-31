@@ -609,6 +609,106 @@
   @media(max-width:640px) { .new-year-wishes { margin-top:17px; } .new-year-wishes p.new-year-single-wish { padding:24px 16px 21px; border-radius:16px; font-size:.87rem; line-height:1.65; } .new-year-single-wish .wish-divider { margin:10px auto; } }
 </style>
 
+
+<style id="rnk-new-year-3d-refinement">
+  .new-year-greeting {
+    min-height:330px;
+    padding:42px 22px 38px;
+    perspective:1100px;
+    background:
+      radial-gradient(ellipse at 50% 4%,rgba(54,211,255,.34),transparent 43%),
+      radial-gradient(circle at 12% 82%,rgba(28,170,218,.22),transparent 27%),
+      linear-gradient(125deg,#021a36 0%,#07527e 52%,#03233f 100%);
+  }
+  .new-year-greeting-inner {
+    width:min(100%,900px);
+    margin-inline:auto;
+    transform-style:preserve-3d;
+    animation:rnk-greeting-float 6s ease-in-out infinite;
+  }
+  .new-year-greeting .eyebrow {
+    margin:0 0 10px;
+    font-size:clamp(.7rem,1.4vw,.88rem);
+    letter-spacing:.16em;
+  }
+  .new-year-kicker {
+    margin:0 0 9px;
+    color:#dff8ff;
+    font-size:clamp(.78rem,1.6vw,.98rem);
+    font-weight:850;
+    letter-spacing:.12em;
+    line-height:1.35;
+  }
+  .new-year-greeting h1 {
+    margin:0;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(2.15rem,6.4vw,5rem);
+    line-height:1.13;
+    letter-spacing:.015em;
+    color:#f7fcff;
+    text-shadow:0 1px 0 #c8eaff,0 2px 0 #83b9d5,0 3px 0 #38799e,0 5px 0 #164b70,0 9px 18px rgba(0,0,0,.48),0 0 28px rgba(83,221,255,.25);
+    transform:translateZ(34px);
+  }
+  .new-year-greeting h1 span {
+    display:block;
+    margin:7px 0 0;
+    padding:0 0 7px;
+    font-size:1.12em;
+    line-height:1.15;
+    color:#ffdc75;
+    text-shadow:0 1px 0 #fff0b8,0 2px 0 #d79b20,0 4px 0 #98610b,0 7px 16px rgba(0,0,0,.42),0 0 25px rgba(255,207,89,.35);
+  }
+  .new-year-wishes { width:100%; max-width:760px; margin:20px auto 0; }
+  .new-year-wishes p.new-year-single-wish {
+    width:100%;
+    margin:0;
+    padding:18px 24px;
+    border:1px solid rgba(255,220,130,.95);
+    border-radius:17px;
+    background:linear-gradient(135deg,#f2fcff 0%,#c9efff 58%,#fff5d9 100%);
+    color:#073453;
+    font-size:clamp(.88rem,1.6vw,1.04rem);
+    font-weight:800;
+    line-height:1.55;
+    text-align:center;
+    overflow-wrap:anywhere;
+    box-shadow:0 5px 0 #78b8d1,0 10px 0 #246487,0 18px 30px rgba(0,0,0,.25),inset 0 2px 0 #fff;
+    transform:translateZ(20px);
+  }
+  .new-year-blessing {
+    margin:17px 0 0;
+    color:#ffe7a2;
+    font-size:clamp(.7rem,1.35vw,.88rem);
+    font-weight:900;
+    letter-spacing:.055em;
+    line-height:1.45;
+    text-shadow:0 2px 8px rgba(0,0,0,.3);
+  }
+  .new-year-greeting .signature {
+    margin:12px 0 0;
+    line-height:1.4;
+    font-size:.95rem;
+  }
+  .new-year-greeting .balloons { bottom:7px; }
+  @keyframes rnk-greeting-float {
+    0%,100% { transform:rotateX(0deg) translateY(0); }
+    50% { transform:rotateX(1.1deg) translateY(-4px); }
+  }
+  @media(max-width:640px) {
+    .new-year-greeting { min-height:0; padding:43px 14px 48px; }
+    .new-year-greeting-inner { width:100%; }
+    .new-year-greeting h1 { font-size:clamp(2rem,11vw,3.2rem); line-height:1.14; }
+    .new-year-greeting h1 span { margin-top:5px; padding-bottom:5px; }
+    .new-year-wishes { margin-top:17px; }
+    .new-year-wishes p.new-year-single-wish { padding:15px 13px; font-size:.86rem; line-height:1.55; }
+    .new-year-blessing { margin-top:14px; font-size:.68rem; letter-spacing:.015em; }
+    .new-year-greeting .signature { margin-top:10px; font-size:.86rem; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .new-year-greeting-inner { animation:none; }
+  }
+</style>
+
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
