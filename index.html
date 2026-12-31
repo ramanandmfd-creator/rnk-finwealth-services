@@ -998,6 +998,40 @@
   }
 </style>
 
+
+<style id="rnk-restore-rotating-golden-rings">
+  /* Restore the large rotating radial halo animations behind the greeting copy. */
+  .new-year-greeting { position:relative !important; isolation:isolate !important; overflow:hidden !important; }
+  .new-year-greeting::before,
+  .new-year-greeting::after {
+    display:block !important;
+    content:"" !important;
+    position:absolute !important;
+    z-index:0 !important;
+    width:210px !important;
+    height:210px !important;
+    border-radius:50% !important;
+    filter:blur(1px) !important;
+    opacity:.62 !important;
+    pointer-events:none !important;
+    background:repeating-conic-gradient(from 0deg,rgba(255,207,91,0) 0deg 8deg,rgba(255,207,91,.72) 8deg 9deg,rgba(255,207,91,0) 9deg 18deg) !important;
+    animation:rnk-firework 16s linear infinite !important;
+  }
+  .new-year-greeting::before { left:3% !important; top:-72px !important; }
+  .new-year-greeting::after { right:3% !important; top:-72px !important; animation-delay:-8s !important; }
+  .new-year-greeting .new-year-greeting-inner { position:relative !important; z-index:5 !important; }
+  .new-year-greeting .festive,.new-year-greeting .balloons { position:absolute !important; z-index:4 !important; }
+  .new-year-greeting .new-year-single-wish { position:relative !important; z-index:6 !important; }
+  @media(max-width:640px) {
+    .new-year-greeting::before,.new-year-greeting::after {
+      width:175px !important; height:175px !important; opacity:.48 !important;
+    }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .new-year-greeting::before,.new-year-greeting::after { animation:none !important; }
+  }
+</style>
+
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
