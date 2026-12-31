@@ -582,6 +582,21 @@
   @media(prefers-reduced-motion:reduce) { .rnk-fireworks i,.new-year-greeting .signature strong { animation:none;opacity:.5; } }
 </style>
 
+
+<style id="rnk-new-year-wish-cards-premium">
+  .new-year-wishes { gap:16px; max-width:900px; margin-top:24px; }
+  .new-year-wishes p { position:relative; isolation:isolate; min-height:142px; display:flex; flex-direction:column; justify-content:center; padding:32px 22px 20px; overflow:hidden; border:1px solid rgba(255,220,145,.9); border-radius:19px; color:#082b4b; font-size:.96rem; font-weight:700; line-height:1.65; box-shadow:0 13px 30px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.9); transition:transform .25s ease,box-shadow .25s ease; }
+  .new-year-wishes p::before { position:absolute; z-index:-1; top:-26px; right:8px; color:rgba(9,49,79,.09); font-family:Georgia,serif; font-size:7rem; line-height:1; content:"❝"; }
+  .new-year-wishes p::after { position:absolute; top:12px; left:17px; padding:3px 10px; border-radius:999px; font-size:.66rem; font-weight:900; letter-spacing:.12em; }
+  .new-year-wishes p[lang="hi"] { background:linear-gradient(135deg,#fff9e8 0%,#ffe7ad 55%,#fffdf6 100%); border-color:#ffd36b; }
+  .new-year-wishes p[lang="hi"]::after { content:"हिंदी शुभकामनाएँ  ✨"; color:#fff; background:linear-gradient(100deg,#9a4b08,#d18a16); }
+  .new-year-wishes p[lang="en"] { background:linear-gradient(135deg,#f2fbff 0%,#d9f2ff 55%,#fff 100%); border-color:#82d8ee; }
+  .new-year-wishes p[lang="en"]::after { content:"ENGLISH WISHES  ✦"; color:#fff; background:linear-gradient(100deg,#075078,#078a9a); }
+  .new-year-wishes p:hover { transform:translateY(-4px); box-shadow:0 19px 38px rgba(0,0,0,.25); }
+  @media(max-width:640px) { .new-year-wishes { gap:11px; margin-top:18px; } .new-year-wishes p { min-height:0; padding:35px 15px 16px; border-radius:16px; font-size:.87rem; line-height:1.6; } .new-year-wishes p::after { top:10px;left:12px; } }
+  @media(prefers-reduced-motion:reduce) { .new-year-wishes p { transition:none; } }
+</style>
+
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
