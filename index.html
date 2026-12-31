@@ -597,6 +597,18 @@
   @media(prefers-reduced-motion:reduce) { .new-year-wishes p { transition:none; } }
 </style>
 
+
+<style id="rnk-new-year-single-brand-card">
+  .new-year-wishes { display:block; max-width:850px; margin:22px auto 0; }
+  .new-year-wishes p.new-year-single-wish { position:relative; display:block; min-height:0; margin:0; padding:27px 30px 24px; border:1.5px solid rgba(255,211,102,.95); border-radius:20px; background:linear-gradient(135deg,#eafaff 0%,#c9efff 48%,#fff7df 100%); color:#082f50; text-align:center; font-size:1rem; font-weight:750; line-height:1.75; box-shadow:0 15px 36px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.95); }
+  .new-year-wishes p.new-year-single-wish::before { content:"✦"; position:absolute; top:8px; left:15px; color:#d99b19; font-size:1rem; }
+  .new-year-wishes p.new-year-single-wish::after { content:"✦"; position:absolute; right:15px; bottom:8px; color:#d99b19; font-size:1rem; }
+  .new-year-single-wish [lang="hi"],.new-year-single-wish [lang="en"] { display:block; }
+  .new-year-single-wish [lang="en"] { color:#075477; font-weight:700; }
+  .new-year-single-wish .wish-divider { display:block; width:72px; height:2px; margin:13px auto; border-radius:5px; background:linear-gradient(90deg,transparent,#d49a1d,transparent); }
+  @media(max-width:640px) { .new-year-wishes { margin-top:17px; } .new-year-wishes p.new-year-single-wish { padding:24px 16px 21px; border-radius:16px; font-size:.87rem; line-height:1.65; } .new-year-single-wish .wish-divider { margin:10px auto; } }
+</style>
+
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -645,8 +657,7 @@
         <p class="new-year-kicker">आप सभी को / WISHING YOU ALL</p>
         <h1>नववर्ष की हार्दिक शुभकामनाएँ<span>HAPPY NEW YEAR 2027</span></h1>
         <div class="new-year-wishes">
-          <p lang="hi">नया साल आपके और आपके परिवार के जीवन में खुशियाँ, अच्छा स्वास्थ्य, सुख-समृद्धि और आर्थिक उन्नति के नए अवसर लेकर आए।</p>
-          <p lang="en">May the New Year bring you and your family good health, happiness, prosperity and new opportunities for financial growth.</p>
+          <p class="new-year-single-wish"><span lang="hi">नया साल आपके और आपके परिवार के जीवन में खुशियाँ, अच्छा स्वास्थ्य, सुख-समृद्धि और आर्थिक उन्नति के नए अवसर लेकर आए।</span><span class="wish-divider" aria-hidden="true"></span><span lang="en">May the New Year bring you and your family good health, happiness, prosperity and new opportunities for financial growth.</span></p>
         </div>
         <div class="new-year-blessing"><span>✨</span> नए सपने • नई उम्मीदें • नई सफलताएँ <span>✦</span><br><small>NEW DREAMS • NEW HOPES • NEW ACHIEVEMENTS</small></div>
         <p class="signature">शुभकामनाओं सहित / Warm Wishes — <strong>Ramanand</strong></p>
