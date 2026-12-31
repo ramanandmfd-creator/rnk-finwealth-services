@@ -36,7 +36,7 @@
 <div id="recordsModal" class="modal hidden"><div class="modalbox"><button id="closeRecords" class="btn" style="float:right">Close</button><h2>Saved Records (<span id="modalCount">0</span>)</h2><input id="searchRecords" placeholder="Search receipt number or client name" style="width:100%;padding:11px;border:1px solid #b9d9ec;border-radius:8px"><div id="recordsList"></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_URL='https://jhurzwjwboekeotqofwv.supabase.co';
-const SUPABASE_ANON_KEY='sb_publishable_wJCVSpucBEd5-RSQMV1L_Q_RQ4Gilm7';
+const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpodXJ6d2p3Ym9la2VvdHFvZnd2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2Njk2MzMsImV4cCI6MjExNDI0NTYzM30.hn5tFLdOG4xJPaIM90jM8RbyFCHxZXcHuuhdUnRcUt8';
 const TABLE='investment_receipts';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const keys=['sub_broker_name','sub_broker_code','receipt_no','receipt_date','client_name','client_address','nominee_name','relation','bank_name','bank_branch','account_no','ifsc_code','investment_date','maturity_date','paid_by','amount_paid','scheme_name','scheme_benefit','maturity_amount','lock_in_period','notes'];
