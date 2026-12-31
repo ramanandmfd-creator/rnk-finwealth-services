@@ -853,6 +853,58 @@
   }
 </style>
 
+
+<style id="rnk-brand-priority-and-clean-greeting">
+  /* RNK FINWEALTH SERVICES is the hero brand, not the seasonal greeting. */
+  .nav-shell .nav { min-height: 104px !important; }
+  .nav-shell .nav > .logo .logo-mark {
+    flex-basis:116px !important; width:116px !important; height:70px !important;
+    font-size:3.7rem !important; letter-spacing:-5.8px !important;
+  }
+  .nav-shell .nav > .logo .logo-copy strong {
+    font-size:clamp(1.8rem,2.65vw,2.3rem) !important;
+    font-weight:950 !important; letter-spacing:-.035em !important;
+    line-height:1.02 !important;
+  }
+  .nav-shell .nav > .logo .logo-copy span {
+    font-size:.78rem !important; letter-spacing:.2em !important;
+  }
+  /* Reduce the greeting headline so the company identity stays dominant. */
+  .new-year-greeting h1 {
+    font-size:clamp(1.55rem,3.6vw,2.8rem) !important;
+    line-height:1.06 !important;
+  }
+  .new-year-greeting h1 span { font-size:.9em !important; }
+  /* Remove animated burst particles that were crossing the wish sentence. */
+  .new-year-greeting .rnk-fireworks { display:none !important; }
+  .new-year-greeting .new-year-greeting-inner { position:relative !important; z-index:5 !important; }
+  .new-year-greeting .sparkle { animation:none !important; }
+  @media(max-width:640px) {
+    .nav-shell .nav { min-height:88px !important; }
+    .nav-shell .nav > .logo { gap:7px !important; }
+    .nav-shell .nav > .logo .logo-mark {
+      flex-basis:76px !important; width:76px !important; height:54px !important;
+      font-size:2.55rem !important; letter-spacing:-4px !important;
+    }
+    .nav-shell .nav > .logo .logo-copy strong {
+      font-size:clamp(1.48rem,5.9vw,1.78rem) !important;
+      letter-spacing:-.055em !important; line-height:1.02 !important;
+      white-space:nowrap !important;
+    }
+    .nav-shell .nav > .logo .logo-copy span {
+      font-size:.59rem !important; letter-spacing:.13em !important;
+    }
+    .new-year-greeting h1 {
+      font-size:clamp(1.42rem,6.1vw,2.05rem) !important;
+    }
+    .new-year-greeting h1 span { font-size:.9em !important; }
+  }
+  @media(max-width:370px) {
+    .nav-shell .nav > .logo .logo-mark { flex-basis:65px !important; width:65px !important; }
+    .nav-shell .nav > .logo .logo-copy strong { font-size:1.34rem !important; }
+  }
+</style>
+
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
