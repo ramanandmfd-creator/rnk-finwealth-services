@@ -524,6 +524,26 @@
     .section { padding-block:42px; }
   }
 </style>
+
+<style id="rnk-new-year-2027">
+  .new-year-greeting { position:relative; isolation:isolate; overflow:hidden; margin:18px auto 0; width:min(1440px,calc(100% - 32px)); min-height:230px; display:grid; place-items:center; padding:34px 24px; border:1px solid rgba(239,181,31,.55); border-radius:24px; text-align:center; color:#fff; background:radial-gradient(circle at 50% 0%,rgba(19,155,188,.34),transparent 42%),linear-gradient(120deg,#021b36,#073e67 55%,#05243f); box-shadow:0 18px 44px rgba(2,30,55,.2); }
+  .new-year-greeting::before,.new-year-greeting::after { content:""; position:absolute; z-index:-1; width:210px; height:210px; border-radius:50%; filter:blur(2px); opacity:.8; background:repeating-conic-gradient(from 0deg,rgba(255,207,91,.0) 0deg 8deg,rgba(255,207,91,.8) 8deg 9deg,rgba(255,207,91,0) 9deg 18deg); animation:rnk-firework 16s linear infinite; }
+  .new-year-greeting::before { left:4%; top:-72px; } .new-year-greeting::after { right:4%; top:-72px; animation-delay:-8s; }
+  @keyframes rnk-firework { to { transform:rotate(360deg); } }
+  .new-year-greeting-inner { position:relative; z-index:1; max-width:900px; }
+  .new-year-greeting .eyebrow { margin:0 0 7px; color:#f8d77a; font-size:.82rem; font-weight:850; letter-spacing:.22em; text-transform:uppercase; }
+  .new-year-greeting h1 { margin:0; color:#fff; font-family:Georgia,"Times New Roman",serif; font-size:clamp(2rem,5vw,4rem); line-height:1.08; text-shadow:0 4px 22px rgba(0,0,0,.28); }
+  .new-year-greeting h1 span { display:block; margin-top:5px; color:#ffd56c; font-size:1.12em; letter-spacing:.05em; }
+  .new-year-greeting .wish { margin:13px 0 0; color:#e8f5ff; font-size:clamp(.92rem,1.8vw,1.12rem); }
+  .new-year-greeting .signature { margin:15px 0 0; color:#ffe39a; font-weight:850; font-size:1rem; }
+  .new-year-greeting .festive { position:absolute; top:17px; left:22px; right:22px; display:flex; justify-content:space-between; font-size:clamp(1.4rem,4vw,2.5rem); pointer-events:none; }
+  .new-year-greeting .balloons { position:absolute; bottom:10px; left:20px; right:20px; display:flex; justify-content:space-between; font-size:clamp(1.5rem,4vw,2.7rem); pointer-events:none; }
+  .new-year-greeting .sparkle { display:inline-block; color:#ffd56c; animation:rnk-twinkle 1.8s ease-in-out infinite alternate; }
+  @keyframes rnk-twinkle { from { opacity:.45; transform:scale(.85); } to { opacity:1; transform:scale(1.12); } }
+  @media(max-width:640px) { .new-year-greeting { width:calc(100% - 20px); min-height:220px; margin-top:10px; padding:43px 16px 38px; border-radius:18px; } .new-year-greeting .festive { top:10px; left:12px; right:12px; } .new-year-greeting .balloons { bottom:6px; left:10px; right:10px; } .new-year-greeting .wish { line-height:1.45; } }
+  @media(prefers-reduced-motion:reduce) { .new-year-greeting::before,.new-year-greeting::after,.new-year-greeting .sparkle { animation:none; } }
+</style>
+
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -563,6 +583,18 @@
   </div>
 
   <main id="main">
+
+    <section class="new-year-greeting" aria-label="New Year 2027 greetings from RNK Finwealth Services">
+      <div class="festive" aria-hidden="true"><span>✨ 🎆</span><span>🎇 ✨</span></div>
+      <div class="new-year-greeting-inner">
+        <p class="eyebrow"><span class="sparkle">✦</span> RNK FINWEALTH SERVICES <span class="sparkle">✦</span></p>
+        <h1>नववर्ष की हार्दिक शुभकामनाएँ<span>HAPPY NEW YEAR 2027</span></h1>
+        <p class="wish">नया साल आपके जीवन में खुशियाँ, समृद्धि और सफलता के नए अवसर लेकर आए।</p>
+        <p class="signature">शुभकामनाओं सहित — रामानंद</p>
+      </div>
+      <div class="balloons" aria-hidden="true"><span>🎈 🎊</span><span>🎉 🎈</span></div>
+    </section>
+
     <header class="hero" id="home">
       <div class="hero-shell">
         <a class="hero-banner" href="https://www.rnkfinwealthservices.com/client-registration.html" aria-label="Start your investment journey with RNK Finwealth Services">
