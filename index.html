@@ -544,6 +544,25 @@
   @media(prefers-reduced-motion:reduce) { .new-year-greeting::before,.new-year-greeting::after,.new-year-greeting .sparkle { animation:none; } }
 </style>
 
+
+<style id="rnk-new-year-bilingual-premium">
+  .new-year-greeting { min-height:310px; padding:48px 25px 43px; border:1px solid rgba(255,211,102,.72); background:radial-gradient(ellipse at 50% 0%,rgba(13,159,209,.38),transparent 48%),radial-gradient(circle at 8% 90%,rgba(8,133,171,.32),transparent 30%),radial-gradient(circle at 92% 90%,rgba(10,154,112,.24),transparent 28%),linear-gradient(125deg,#03152f 0%,#073b67 52%,#041b39 100%); box-shadow:0 22px 60px rgba(2,24,49,.28),inset 0 0 45px rgba(255,255,255,.035); }
+  .new-year-greeting::before,.new-year-greeting::after { width:250px;height:250px;top:-72px;opacity:.9;background:repeating-conic-gradient(from 0deg,transparent 0deg 5deg,rgba(255,210,111,.95) 5deg 5.8deg,transparent 5.8deg 15deg); }
+  .new-year-greeting-inner { max-width:960px; }
+  .new-year-greeting .eyebrow { color:#7ce8fa; letter-spacing:.2em; text-shadow:0 0 15px rgba(64,216,255,.4); }
+  .new-year-kicker { margin:8px 0 4px;color:#fff1bd;font-size:.9rem;font-weight:800;letter-spacing:.13em; }
+  .new-year-greeting h1 { font-size:clamp(2rem,4.7vw,3.7rem); }
+  .new-year-greeting h1 span { margin-top:8px;color:#ffcf59;text-shadow:0 3px 0 #a65c08,0 0 24px rgba(255,198,64,.35); }
+  .new-year-wishes { display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:22px auto 0;max-width:850px; }
+  .new-year-wishes p { margin:0;padding:15px 17px;border:1px solid rgba(255,220,145,.5);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(255,248,225,.95));color:#092c50;font-size:.92rem;font-weight:650;line-height:1.55;box-shadow:0 8px 25px rgba(0,0,0,.13); }
+  .new-year-blessing { margin:17px 0 0;color:#ffdf8a;font-weight:850;font-size:.95rem;letter-spacing:.025em;line-height:1.65; }
+  .new-year-blessing small { color:#d7edff;font-size:.72rem;letter-spacing:.1em; }
+  .new-year-greeting .signature { margin-top:14px;color:#fff;font-weight:650; }
+  .new-year-greeting .signature strong { color:#ffdc83;font-size:1.12em; }
+  .new-year-greeting .balloons { bottom:8px; }
+  @media(max-width:640px) { .new-year-greeting { min-height:0;padding:43px 14px 48px; } .new-year-wishes { grid-template-columns:1fr;gap:9px;margin-top:16px; } .new-year-wishes p { padding:12px;font-size:.83rem; } .new-year-blessing { font-size:.82rem; } .new-year-blessing small { font-size:.61rem; } .new-year-greeting .signature { font-size:.88rem; } }
+</style>
+
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -584,15 +603,20 @@
 
   <main id="main">
 
-    <section class="new-year-greeting" aria-label="New Year 2027 greetings from RNK Finwealth Services">
-      <div class="festive" aria-hidden="true"><span>✨ 🎆</span><span>🎇 ✨</span></div>
+    <section class="new-year-greeting" aria-label="New Year 2027 greetings in Hindi and English">
+      <div class="festive" aria-hidden="true"><span>✨ 🎆 🎇</span><span>🎇 🎆 ✨</span></div>
       <div class="new-year-greeting-inner">
         <p class="eyebrow"><span class="sparkle">✦</span> RNK FINWEALTH SERVICES <span class="sparkle">✦</span></p>
+        <p class="new-year-kicker">आप सभी को / WISHING YOU ALL</p>
         <h1>नववर्ष की हार्दिक शुभकामनाएँ<span>HAPPY NEW YEAR 2027</span></h1>
-        <p class="wish">नया साल आपके जीवन में खुशियाँ, समृद्धि और सफलता के नए अवसर लेकर आए।</p>
-        <p class="signature">शुभकामनाओं सहित — रामानंद</p>
+        <div class="new-year-wishes">
+          <p lang="hi">नया साल आपके और आपके परिवार के जीवन में खुशियाँ, अच्छा स्वास्थ्य, सुख-समृद्धि और आर्थिक उन्नति के नए अवसर लेकर आए।</p>
+          <p lang="en">May the New Year bring you and your family good health, happiness, prosperity and new opportunities for financial growth.</p>
+        </div>
+        <div class="new-year-blessing"><span>✨</span> नए सपने • नई उम्मीदें • नई सफलताएँ <span>✦</span><br><small>NEW DREAMS • NEW HOPES • NEW ACHIEVEMENTS</small></div>
+        <p class="signature">शुभकामनाओं सहित / Warm Wishes — <strong>Ramanand</strong></p>
       </div>
-      <div class="balloons" aria-hidden="true"><span>🎈 🎊</span><span>🎉 🎈</span></div>
+      <div class="balloons" aria-hidden="true"><span>🎈 🎊 🎁</span><span>🎁 🎉 🎈</span></div>
     </section>
 
     <header class="hero" id="home">
