@@ -563,6 +563,25 @@
   @media(max-width:640px) { .new-year-greeting { min-height:0;padding:43px 14px 48px; } .new-year-wishes { grid-template-columns:1fr;gap:9px;margin-top:16px; } .new-year-wishes p { padding:12px;font-size:.83rem; } .new-year-blessing { font-size:.82rem; } .new-year-blessing small { font-size:.61rem; } .new-year-greeting .signature { font-size:.88rem; } }
 </style>
 
+
+<style id="rnk-new-year-fireworks-motion">
+  .new-year-greeting { overflow:hidden; }
+  .rnk-fireworks { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+  .rnk-fireworks i { position:absolute; width:8px; height:8px; border-radius:50%; opacity:0; background:#ffe18a; box-shadow:0 0 9px 3px #ffd35a,0 -38px 0 -2px #ffdb75,27px -27px 0 -2px #ff8bd2,38px 0 0 -2px #71e7ff,27px 27px 0 -2px #ffd35a,0 38px 0 -2px #ff8bd2,-27px 27px 0 -2px #71e7ff,-38px 0 0 -2px #ffd35a,-27px -27px 0 -2px #ff8bd2; animation:rnk-firework-burst 3.8s ease-out infinite; }
+  .rnk-fireworks i:nth-child(1) { top:24%;left:13%;animation-delay:.2s; }
+  .rnk-fireworks i:nth-child(2) { top:18%;right:16%;animation-delay:1.4s; }
+  .rnk-fireworks i:nth-child(3) { top:56%;left:5%;animation-delay:2.5s;transform:scale(.65); }
+  .rnk-fireworks i:nth-child(4) { top:52%;right:7%;animation-delay:3.1s;transform:scale(.75); }
+  .rnk-fireworks i:nth-child(5) { top:12%;left:49%;animation-delay:2s;transform:scale(.55); }
+  .rnk-fireworks i:nth-child(6) { top:72%;right:30%;animation-delay:3.5s;transform:scale(.5); }
+  @keyframes rnk-firework-burst { 0% { opacity:0;transform:scale(.12) rotate(0deg); } 12% { opacity:1; } 58% { opacity:.85;transform:scale(1.15) rotate(35deg); } 100% { opacity:0;transform:scale(1.5) rotate(70deg); } }
+  .new-year-greeting-inner { z-index:2; }
+  .new-year-greeting .festive,.new-year-greeting .balloons { z-index:2; }
+  .new-year-greeting .signature strong { animation:rnk-name-glow 2.3s ease-in-out infinite alternate; }
+  @keyframes rnk-name-glow { from { text-shadow:0 0 3px rgba(255,220,131,.35); } to { text-shadow:0 0 13px rgba(255,220,131,.95),0 0 23px rgba(255,190,60,.45); } }
+  @media(prefers-reduced-motion:reduce) { .rnk-fireworks i,.new-year-greeting .signature strong { animation:none;opacity:.5; } }
+</style>
+
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -604,6 +623,7 @@
   <main id="main">
 
     <section class="new-year-greeting" aria-label="New Year 2027 greetings in Hindi and English">
+      <div class="rnk-fireworks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="festive" aria-hidden="true"><span>✨ 🎆 🎇</span><span>🎇 🎆 ✨</span></div>
       <div class="new-year-greeting-inner">
         <p class="eyebrow"><span class="sparkle">✦</span> RNK FINWEALTH SERVICES <span class="sparkle">✦</span></p>
